@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAP Business One 10.0 學習資料彙整</title>
+<style>
+  :root {
+    --bg: #0f1419; --card: #1a2129; --card-hover: #212b36;
+    --border: #2d3a47; --text: #d8dee6; --text-dim: #8b98a5;
+    --accent: #4da3ff; --accent2: #ffb454;
+    --tag-web: #2e7d5b; --tag-vid: #b0533a; --tag-pdf: #7a4fbf;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    line-height: 1.75; padding: 20px 14px 80px;
+  }
+  .container { max-width: 860px; margin: 0 auto; }
+  header { text-align: center; padding: 24px 0 10px; }
+  header h1 { font-size: 1.55em; color: #fff; letter-spacing: 1px; }
+  header .sub { color: var(--text-dim); margin-top: 8px; font-size: 0.92em; }
+  .stats { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 18px 0; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 20px; text-align: center; }
+  .stat .num { font-size: 1.4em; font-weight: 700; color: var(--accent); }
+  .stat .lbl { font-size: 0.78em; color: var(--text-dim); }
+  .searchbox { width: 100%; margin: 6px 0 18px; }
+  .searchbox input {
+    width: 100%; padding: 11px 16px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    font-size: 1em; outline: none;
+  }
+  .searchbox input:focus { border-color: var(--accent); }
+  .section-title {
+    font-size: 1.15em; color: var(--accent2); margin: 26px 0 10px;
+    padding-bottom: 6px; border-bottom: 1px solid var(--border);
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; margin-bottom: 10px; overflow: hidden;
+  }
+  .card[open] { background: var(--card-hover); }
+  .card summary {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 13px 16px; cursor: pointer; list-style: none;
+  }
+  .card summary::-webkit-details-marker { display: none; }
+  .card summary::after { content: "▾"; margin-left: auto; color: var(--text-dim); transition: transform .2s; }
+  .card[open] summary::after { transform: rotate(180deg); }
+  .badge { font-size: 0.72em; padding: 2px 9px; border-radius: 20px; color: #fff; white-space: nowrap; }
+  .tag-web { background: var(--tag-web); } .tag-vid { background: var(--tag-vid); } .tag-pdf { background: var(--tag-pdf); }
+  .card-title { font-weight: 600; color: #fff; flex: 1; min-width: 200px; }
+  .card-date { font-size: 0.8em; color: var(--text-dim); white-space: nowrap; }
+  .card-body { padding: 4px 18px 16px; border-top: 1px dashed var(--border); }
+  .summary { color: var(--accent2); font-size: 0.93em; margin: 10px 0; }
+  .md-content h2 { font-size: 1.05em; color: #fff; margin: 14px 0 6px; }
+  .md-content h3 { font-size: 0.98em; color: var(--accent); margin: 12px 0 4px; }
+  .md-content p { margin: 6px 0; font-size: 0.94em; }
+  .md-content ul { margin: 6px 0 6px 22px; font-size: 0.94em; }
+  .md-content li { margin: 3px 0; }
+  .md-content a { color: var(--accent); word-break: break-all; }
+  .src { display: inline-block; margin-top: 10px; font-size: 0.85em; color: var(--accent); }
+  footer { text-align: center; color: var(--text-dim); font-size: 0.8em; margin-top: 40px; }
+  @media (max-width: 600px) {
+    body { padding: 12px 8px 60px; }
+    header h1 { font-size: 1.25em; }
+    .card-title { min-width: 140px; font-size: 0.95em; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>📘 SAP Business One 10.0 學習資料彙整</h1>
+    <div class="sub">專案導入步驟 × 各模組功能說明 ｜ 每日自動收集更新</div>
+  </header>
+  <div class="stats">
+    <div class="stat"><div class="num">14</div><div class="lbl">總資料筆數</div></div>
+    <div class="stat"><div class="num">5</div><div class="lbl">導入步驟</div></div>
+    <div class="stat"><div class="num">9</div><div class="lbl">模組功能</div></div>
+  </div>
+  <div class="searchbox"><input type="search" id="q" placeholder="🔍 搜尋資料標題、內容…" oninput="filterCards(this.value)"></div>
+
+  <div class="section-title">📋 專案導入步驟</div>
+  <div id="sec-imp">
+      <details class="card">
+        <summary>
+          <span class="badge tag-web">網頁</span>
+          <span class="card-title">aclaros：Implementing SAP Business One – Project Preparation（專案準備階段详解）</span>
+          <span class="card-date">2024-05-02</span>
+        </summary>
+        <div class="card-body">
+          <p class="summary">aclaros（SAP B1 合作夥伴）的導入部落格系列，詳細說明第一階段「專案準備」的步驟、目標與責任分工。</p>
+          <div class="md-content"><h2>aclaros：SAP B1 導入－專案準備階段（第一階段）详解</h2>
+<p>aclaros（SAP B1 合作夥伴）的導入部落格系列，詳細說明第一階段「專案準備」的步驟、目標與責任分工。</p>
+<h2>第一階段目標：確認專案範圍</h2>
+<ul>
+<li>確保所有團隊與 Statement of Work（SOW）的期待一致</li>
+<li>準備基礎設施、資料庫、授權啟動</li>
+<li>產出詳細專案計畫，於 Kick-off 分享</li>
+</ul>
+<h2>活動與責任分工（RACI 式）</h2>
+<h3>1. 審查與資源配置（Review and Resourcing）</h3>
+<p>| aclaros | 客戶 |</p>
+<p>|---|---|</p>
+<p>| 審查並確認 SOW，設定清楚專案邊界 | 指定關鍵人員參與專案，確保角色职责明確 |</p>
+<p>| 識別將實作的模組/功能（含 add-ons） | 理解並同意專案排除項目，與商業目標對齊 |</p>
+<p>| 確認導入團隊（PM、顾问） | 依部署方式採購硬體與軟體需求 |</p>
+<p>| 提供技術與硬體需求 | |</p>
+<p>| 準備高階專案計畫 | |</p>
+<h3>2. 業務交接（Sales Handover）</h3>
+<ul>
+<li>銷售團隊將銷售過程的洞察、客戶期待、合約內容交接給導入團隊</li>
+<li>客戶內部溝通專案範圍、建立 Stakeholder 溝通計畫</li>
+</ul>
+<h3>3. 專案啟動（Project Kick Off）</h3>
+<ul>
+<li>正式kick-off會議：呈現專案範圍、目標、里程碑、詳細計畫</li>
+<li>溝通各團隊角色與职责</li>
+<li>建立定期溝通節奏（touchpoints）</li>
+<li>引入任務追蹤工具與風險識別機制</li>
+<li>客戶積極參與以確保對範圍與計畫的共識</li>
+</ul>
+<h3>4. 技術基礎設施（Technical Infrastructure）— 重大里程碑</h3>
+<p><strong>本地端（On Premise）：</strong></p>
+<ul>
+<li>aclaros：確保 SAP 軟體依專案需求安裝與設定、管理授權採購與啟動（含 add-ons）</li>
+<li>客戶：備妥硬體、提供軟體安裝存取權限、協同確認安裝正常</li>
+</ul>
+<p><strong>雲端（Cloud）：</strong></p>
+<ul>
+<li>aclaros：管理授權採購與啟動</li>
+<li>SAP 託管供應商：準備並設定技術基礎設施</li>
+<li>客戶：協同 aclaros 與託管夥伴確認軟體安裝正常</li>
+</ul>
+<h3>5. 階段簽核（Phase Sign-Off）</h3>
+<p>每階段結束雙方簽核，確認交付項目：</p>
+<ul>
+<li>✅ 專案範圍、時程定案</li>
+<li>✅ 專案團隊與角色职责確認</li>
+<li>✅ 專案 Kick Off 完成</li>
+<li>✅ 技術環境備妥</li>
+</ul>
+<h2>銜接第二階段（Business Blueprint）的準備</h2>
+<ul>
+<li>收集詳細流程工作流</li>
+<li>了解報表需求</li>
+<li>團隊透過 B1 Academy 等資源熟悉 B1 能力</li>
+</ul></div>
+          <a class="src" href="https://aclaros.com/blog/implementing-sap-business-one-project-preparation-the-foundation/" target="_blank" rel="noopener">原始來源 ↗</a>
+        </div>
+      </details>
+      <details class="card">
+        <summary>
+          <span class="badge tag-web">網頁</span>
+          <span class="card-title">SAP AIP（Accelerated Implementation Program）導入方法論：五階段流程</span>
+          <span class="card-date">（SAP 標準方法論，10.0 沿用）</span>
+        </summary>
+        <div class="card-body">
+          <p class="summary">SAP 針對 Business One 導入專案推薦的標準方法論 **AIP（Accelerated Implementation Program / Project）**，將整個導入專案劃分為**五個階段（Phases）**，每階段有明確的里程碑（milestones）。同一份專案計畫（project plan）也內…</p>
+          <div class="md-content"><h2>SAP AIP（Accelerated Implementation Program）導入方法論</h2>
+<p>SAP 針對 Business One 導入專案推薦的標準方法論 <strong>AIP（Accelerated Implementation Program / Project）</strong>，將整個導入專案劃分為<strong>五個階段（Phases）</strong>，每階段有明確的里程碑（milestones）。同一份專案計畫（project plan）也內嵌於 B1 9.0 以上的系統中，可從 <strong>Implementation Center 選單</strong>存取。</p>
+<h2>五階段總覽</h2>
+<h3>Phase 1：專案準備（Project Preparation）</h3>
+<ul>
+<li>確認工作範圍（Statement of Work, SOW）與專案邊界</li>
+<li>識別將實作的模組、功能與附加元件（add-ons），並說明排除項目</li>
+<li>確認導入團隊（專案經理、顾问）與客戶端關鍵人員及角色</li>
+<li>技術與硬體需求確認（依部署方式：本地端/雲端）</li>
+<li>授權採購與啟動、基礎設施備妥</li>
+<li>產出：<strong>詳細專案計畫</strong>，於 Kick-off 會議分享</li>
+<li>階段簽核（Phase Sign-Off）：双方確認交付項目後才進入下一階段</li>
+</ul>
+<h3>Phase 2：商業藍圖（Business Blueprint）</h3>
+<ul>
+<li>與主題領域專家（SME）共同定義 B1 的具體需求</li>
+<li>收集詳細流程工作流（process workflows）</li>
+<li>了解報表需求</li>
+<li>團隊熟悉 SAP B1 能力（如 B1 Academy / 示範資料庫）</li>
+<li>產出：藍圖文件，作為後續客製與設定的依據</li>
+</ul>
+<h3>Phase 3：專案實現（Project Realization）</h3>
+<ul>
+<li>系統設定、整合開發、資料移轉準備</li>
+<li>訓練終端使用者</li>
+<li>規劃上線支援與切換（cutover）</li>
+<li>管理變更（change management）</li>
+<li>品質檢查（Quality check）</li>
+</ul>
+<h3>Phase 4：最終準備（Final Preparation）</h3>
+<ul>
+<li>最終使用者訓練、覆驗</li>
+<li>正式環境就緒確認</li>
+<li>生產支援與切換計畫定案</li>
+</ul>
+<h3>Phase 5：上線與支援（Go-Live and Support）</h3>
+<ul>
+<li>正式上線</li>
+<li>上線後問題排除（post-implementation troubleshooting）</li>
+<li>持續改善（continuous improvement）</li>
+</ul>
+<h2>補充要點</h2>
+<ul>
+<li>AIP 方法論混合各階段的關鍵活動與變革管理（change management）、專案管理</li>
+<li>開帳餘額移轉（opening balance migration）有獨立的準則與步驟</li>
+<li>每階段結束需客戶正式簽核（official sign-off）</li>
+<li>SAP 官方工具：內嵌於系統的 project plan 範本（Implementation Center）可追蹤任務與工時</li>
+</ul></div>
+          <a class="src" href="SAP 官方 TB1200 教材與 help.sap.com（https://help.sap.com/doc/saphelpiis_hc_b1_image_repository_consultant_training_basic_b1_90_tb1200_01_01_pdf/9.0/en-US/B1_90_TB1200_01_01.pdf）；並参考 aclaros / Consensus International 合作夥伴方法論" target="_blank" rel="noopener">原始來源 ↗</a>
+        </div>
+      </details>
+      <details class="card">
+        <summary>
+          <span class="badge tag-web">網頁</span>
+          <span class="card-title">SAP Business One 10.0 官方文件總覽（SAP Help Portal）</span>
+          <span class="card-date">持續更新（官方文件入口）</span>
+        </summary>
+        <div class="card-body">
+          <p class="summary">SAP Help Portal 是 SAP Business One 10.0 所有官方文件的入口網站，涵蓋導入、安裝、操作與開發四大面向。</p>
+          <div class="md-content"><h2>SAP Business One 10.0 官方文件總覽（SAP Help Portal）</h2>
+<p>SAP Help Portal 是 SAP Business One 10.0 所有官方文件的入口網站，涵蓋導入、安裝、操作與開發四大面向。</p>
+<h2>文件結構（與導入專案相關）</h2>
+<h3>Discover（認識產品）</h3>
+<ul>
+<li><strong>What's New in SAP Business One 10.0</strong>：10.0 新功能與變更的完整總覽</li>
+<li><strong>SAP Business One Road Map</strong>：SAP 的vision與最新規劃創新（發布於 SAP 官網）</li>
+</ul>
+<h3>Implement（導入）</h3>
+<ul>
+<li><strong>License Guide for SAP Business One 10.0</strong>：授權系統與授權申請流程</li>
+<li><strong>License Comparison Chart</strong>：使用者類型選擇指引</li>
+<li><strong>Localized Demo Databases</strong>：在地的示範資料庫下載（導入練習用）</li>
+</ul>
+<h3>Use（使用）</h3>
+<ul>
+<li><strong>SAP Business One 10.0 線上說明</strong>：含在地化專屬資訊</li>
+<li><strong>Web Client 使用者指南</strong></li>
+<li><strong>Glossary for SAP Business One 10.0</strong>：術語定義</li>
+<li><strong>How-to Guides 清單</strong>：各主題操作指南（含 MRP 設定、永久盤點、年末結帳、Crystal Reports、專案管理等）</li>
+</ul>
+<h3>Develop（開發）</h3>
+<ul>
+<li>Web Client 延展性、Service Layer API、UI API、DI API、資料庫表參考</li>
+<li>MCP Server for SAP Business One 範例程式碼</li>
+</ul>
+<h2>重點 How-to Guides（導入後營運階段常用）</h2>
+<ul>
+<li>How to Configure and Use MRP in SAP Business One</li>
+<li>How to Set Up and Manage a Perpetual Inventory System</li>
+<li>How to Perform a Year-End Closing</li>
+<li>How to Work with Resources and Production</li>
+<li>How to Set Up Advanced G/L Account Determination</li>
+<li>How to Work with Project Management</li>
+<li>How to Define Authorizations</li>
+</ul>
+<h2>訓練資源</h2>
+<ul>
+<li>SAP Learning Hub 的 B1 10.0 訓練（物流、會計、導入）</li>
+<li>SAP Cloud Appliance Library：每小時不到 $1 的評估/示範環境</li>
+</ul></div>
+          <a class="src" href="https://help.sap.com/docs/r/product/SAP_BUSINESS_ONE/10.0/en-US" target="_blank" rel="noopener">原始來源 ↗</a>
+        </div>
+      </details>
+      <details class="card">
+        <summary>
+          <span class="badge tag-web">網頁</span>
+          <span class="card-title">SAP Learning Journey：Implementing SAP Business One（官方導入學習旅程）</span>
+          <span class="card-date">（官方學習平台，持續更新）</span>
+        </summary>
+        <div class="card-body">
+          <p class="summary">SAP 官方免費學習旅程，鎖定「實施顾问（Implementation Consultant）」角色，初級程度、可通往認證。</p>
+          <div class="md-content"><h2>SAP Learning Journey：Implementing SAP Business One</h2>
+<p>SAP 官方免費學習旅程，鎖定「實施顾问（Implementation Consultant）」角色，初級程度、可通往認證。</p>
+<h2>旅程目標</h2>
+<p>1. 管理物流與會計流程並產生財務報表</p>
+<p>2. 使用進階工具與方法論導入、設定與客製化 SAP Business One</p>
+<p>3. 取得實施顾问認證</p>
+<h2>課程清單（5 門課）</h2>
+<p>| 課程 | 代號 | 時數 | 內容 |</p>
+<p>|------|------|------|------|</p>
+<p>| Managing Logistics in SAP Business One | TB1000 | 11 hr | 系統导航、採購與銷售管理、庫存、定價策略、生產與 MRP、服務流程 |</p>
+<p>| Handling Accounting in SAP Business One | TB1100 | 5 hr+ | 會計與財務：基本原則、財務設定、交易管理、銀行作業、控制報表、固定資產、成本會計 |</p>
+<p>| Implementing SAP Business One | TB1200 | 3 hr+ | 建立與設定公司、授權管理、版面與 UI 客製、編碼系列、SQL 查詢、警示與審批、使用者自訂物件/欄位、SAP HANA 分析儀表板 |</p>
+<p>| Discovering SAP Business One, Web Client Logistics | TB2000 | 4 hr+ | Web Client 的銷售採購文件、CRM 與服務、庫存與生產交易 |</p>
+<p>| Implementing Customization Tools and Analytics in SAP B1 Web Client | TB2900 | 3 hr+ | Web Client 的 Microsoft 整合、審批流程、自訂元素、分析工具 |</p>
+<p>每門課都附「Hands-on Practice」實作系統（預先設定好的練習資料庫）。</p>
+<h2>認證</h2>
+<ul>
+<li><strong>SAP Certified - SAP Business One</strong>（新制）：驗證導入、物流、財務、Web Client 的基礎知識，證明能在資深顾问指導下執行第一個 B1 專案。</li>
+</ul>
+<h2>關聯課程：Running the Implementation Project and Company Setup Scenario（TB1200 內）</h2>
+<p>實作演練內容：</p>
+<ul>
+<li>用 <strong>Express Configuration Wizard</strong> 建立新公司資料庫</li>
+<li>從系統選取專案計畫（project plan）並更新</li>
+<li>進行初始設定（initial configuration settings）</li>
+<li>在專案計畫中記錄工時（track project time）</li>
+<li>附案例研究（Case Study）與標準解答</li>
+</ul></div>
+          <a class="src" href="https://learning.sap.com/learning-journeys/implementing-sap-business-one" target="_blank" rel="noopener">原始來源 ↗</a>
+        </div>
+      </details>
+      <details class="card">
+        <summary>
+          <span class="badge tag-web">網頁</span>
+          <span class="card-title">SAP B1 導入五階段與時程、成本要點（多來源彙整）</span>
+          <span class="card-date">2024-05 至 2026-11（各來源）</span>
+        </summary>
+        <div class="card-body">
+          <p class="summary">&gt; 本檔彙整多篇合作夥伴指南（aclaros、Consensus International 等）對 SAP B1 導入階段、時程與成本的說明，作為 AIP 五階段方法論檔的補充。</p>
+          <div class="md-content"><h2>SAP B1 導入五階段與時程、成本要點（彙整）</h2>
+<p>&gt; 本檔彙整多篇合作夥伴指南（aclaros、Consensus International 等）對 SAP B1 導入階段、時程與成本的說明，作為 AIP 五階段方法論檔的補充。</p>
+<h2>五階段（AIP 標準）</h2>
+<p>1. <strong>Project Preparation 專案準備</strong> — 確認範圍、SOW、團隊、基礎設施、授權</p>
+<p>2. <strong>Business Blueprint 商業藍圖</strong> — 與 SME 定義需求、流程、報表</p>
+<p>3. <strong>Project Realization 專案實現</strong> — 設定、整合、資料移轉、訓練、品保</p>
+<p>4. <strong>Final Preparation 最終準備</strong> — 最終驗證、上線就緒</p>
+<p>5. <strong>Go-Live and Support 上線與支援</strong> — 正式上線、上線後支援與持續改善</p>
+<h2>各階段要点（依 aclaros 系列）</h2>
+<ul>
+<li><strong>Preparation</strong>（2024-05-02）：第一階段聚焦確認專案範圍，確保與 SOW 一致；活動含審查與資源配置、Sales Handover、Kick-off、技術基礎設施（本地端/雲端兩種路徑）、階段簽核。詳見本資料夾「aclaros_專案準備階段详解.md」</li>
+<li><strong>Finalization</strong>（2024-12-19）：在 Preparation、Blueprint、Realization 之後的最終準備階段</li>
+<li><strong>Go-Live</strong>（2024-12-19）：Final Preparation 結束後即迎來上線日</li>
+</ul>
+<h2>時程與成本（合作夥伴指南摘要）</h2>
+<ul>
+<li>2026-11 的指南指出：B1 導入時程與成本取決於模組範圍、資料移轉複雜度與部署方式（本地端/雲端）</li>
+<li>AIP 目的在即加速（Accelerated）：標準化任務與可重複的專案計畫模板（內嵌於 B1 系統 Implementation Center）壓縮前導時間</li>
+<li>每階段結尾的客戶簽核（sign-off）是時程控制的關鍵關卡（gate）</li>
+</ul>
+<h2>缺口說明</h2>
+<ul>
+<li>2026-11 的「Phases, Timeline and Cost」原文（多篇）在本環境無法取得完整內文（來源站點被挡或 URL 被搜尋引擎混淆），上述時程/成本要點僅為搜尋摘要層級的彙整，未含具體週數與報價數字。若需精確時程/成本數據，建議直接查閱 aclaros 或 SAP 官方的 Implementation &amp; Support Methodology 手冊。</li>
+</ul></div>
+          <a class="src" href="https://aclaros.com/blog/（系列文：Project Preparation / Finalization / Go-Live）；https://aclaros.com/about/methodology/；2026-11 多篇合作夥伴指南（搜尋收錄摘要）" target="_blank" rel="noopener">原始來源 ↗</a>
+        </div>
+      </details></div>
+
+  <div class="section-title">⚙️ 各模組功能說明</div>
+  <div id="sec-mod">
+      <details class="card">
+        <summary>
+          <span class="badge tag-pdf">PDF</span>
+          <span class="card-title">SAP Business One v10.0 模組與功能清單（ERP Buyers Guide 2025）</span>
+          <span class="card-date">2025-02</span>
+        </summary>
+        <div class="card-body">
+          <p class="summary">&gt; 來源：2025-02 版 ERP Buyers Guide 的 SAP B1 v10.0 章節，逐模組的功能清單（含 v10.0 特有標記）。</p>
+          <div class="md-content"><h2>SAP Business One v10.0 模組與功能清單（ERP Buyers Guide）</h2>
+<p>&gt; 來源：2025-02 版 ERP Buyers Guide 的 SAP B1 v10.0 章節，逐模組的功能清單（含 v10.0 特有標記）。</p>
+<h2>Financials（財務）</h2>
+<ul>
+<li>G/L（總帳）、AR/AP、損益表、資產負債表</li>
+<li>Cost Centre / Profit Centre / Profitability Analysis（成本中心/利潤中心/獲利分析）</li>
+<li>Procurement（請購、PO、SCM 更新）</li>
+<li>Project Accounting（專案會計）、Inventory Accounting（庫存會計）</li>
+<li>Services Accounting（Jobs、Timesheet、Billing）</li>
+<li>Tax Management、Asset Management（取得、處置、折舊）</li>
+<li>Treasury &amp; Cash Management（資金與現金管理）</li>
+<li>Landed Cost / Forex Management（到岸成本/外匯管理）</li>
+<li>Consolidations（合併報表）</li>
+</ul>
+<h2>Manufacturing（製造）</h2>
+<ul>
+<li>Basic manufacturing（基本製造）</li>
+<li><strong>MRP</strong>：銷售與庫存驅動生產與採購</li>
+<li>Make-to-order（接單生產）、Make-to-stock（備貨生產）</li>
+<li>Process manufacturing（製程製造）</li>
+<li>Production scheduling（生產排程）</li>
+<li>Complex BOMs、Assemblies、Kitting、Configuration（複雜 BOM、組裝、配套、配置）</li>
+<li>Quality Control（品質管控）</li>
+<li>Sales &amp; Ops Planning &amp; Forecasting（銷供協調規劃與預測）</li>
+<li>By-Product / Scrap / Co-Product Management（副產品/邊角料/共產品管理）</li>
+</ul>
+<h2>Distribution, Shipping and Fulfilment（配銷、出貨與履約）</h2>
+<ul>
+<li>Basic：delivery status、invoice on dispatch</li>
+<li>Route planning（路線規劃）、Transport optimisation（運輸最佳化）</li>
+<li>與貨運承攬商/追蹤整合</li>
+<li>Returns / Warranties / Repairs（退貨/保固/維修）</li>
+</ul>
+<h2>E-commerce（電商）</h2>
+<ul>
+<li>Product images and meta-data、Sales/inventory integration、Reverse logistics</li>
+<li>API/Out-of-Box Integration with 3rd Party（與第三方整合）</li>
+<li>Amazon / eBay / Trademe marketplace APIs</li>
+</ul>
+<h2>Planning / Forecasting / Analytics（規劃/預測/分析）</h2>
+<ul>
+<li>Budget vs Actual、從報表 drill-down 到交易</li>
+<li>Slice/dice reporting、Forecast projections off actuals</li>
+<li>KPI dashboard、Demand Planning</li>
+<li><strong>SAP HANA in-memory analytics</strong>（記憶體分析，10.0 核心升級）</li>
+</ul>
+<h2>Inventory / Warehouse（庫存/倉儲）</h2>
+<ul>
+<li>Available to order / Available to pick（可承諾量/可揀貨量）</li>
+<li>POS / e-commerce integration</li>
+<li>Scan pick/pack/dispatch control（掃描揀貨/包裝/出貨管控）</li>
+<li>Quality control、Receiving/putaway（收貨/上架）</li>
+<li>FIFO / Aged Stock（先進先出/庫齡）</li>
+<li>Lot / Serial / Bin / Batch Traceability（批號/序號/貨位/批次追溯）</li>
+</ul>
+<h2>CRM / Sales</h2>
+<ul>
+<li>Customer activity / notes / email integration</li>
+<li>Single customer view（contacts、orders、sales、credit）</li>
+<li>Campaign Mgmt、Mobile sales（browser/tablet order/re-order）</li>
+<li>Lead Mgmt、sales and marketing reporting</li>
+</ul>
+<h2>平台定位</h2>
+<p>SAP B1 是價格合理、可擴展的 SME 解決方案，將財務管理、倉儲、採購、庫存、製造、銀行、銷售與 CRM 的單一視圖整合——組織獲得跨所有作業的即時能見度，並透過內建分析功能即時理解與回應業務變化。</p></div>
+          <a class="src" href="https://istart.co.nz/wp-content/uploads/2026-08-2025-ERP-Buyers-Guide_SAP_Business_One-9.pdf" target="_blank" rel="noopener">原始來源 ↗</a>
+        </div>
+      </details>
+      <details class="card">
+        <summary>
+          <span class="badge tag-pdf">PDF</span>
+          <span class="card-title">How to Configure and Use MRP in SAP Business One（SAP 官方 How-to Guide）</span>
+          <span class="card-date">10.0 版本指南（持續更新）</span>
+        </summary>
+        <div class="card-body">
+          <p class="summary">SAP 官方 10.0 版 How-to Guide，PDF 格式，涵蓋 MRP 的設定與使用。</p>
+          <div class="md-content"><h2>How to Configure and Use MRP in SAP Business One（SAP 官方指南）</h2>
+<p>SAP 官方 10.0 版 How-to Guide，PDF 格式，涵蓋 MRP 的設定與使用。</p>
+<h2>指南重點（依搜尋收錄摘要與官方 Application Help 目錄）</h2>
+<h3>MRP 的計算基礎</h3>
+<p>SAP B1 計算「要繼續銷售成品且不延遲」所需的數量，考慮的資源包括：</p>
+<ul>
+<li>初始庫存（on-hand quantity）</li>
+<li>未結文件（銷售訂單、採購訂單、生產訂單）</li>
+<li>銷售預測</li>
+<li>前置時間、最小訂量、訂量倍數、庫存水位（最小/最大）</li>
+</ul>
+<h3>Application Help 中的 MRP 章節結構（10.0）</h3>
+<ul>
+<li><strong>Managing Forecasts</strong>：Forecasts Window、Generate Forecasts、Setup Window、Generating an Intelligent Forecast</li>
+<li><strong>Running MRP</strong>：Prerequisites, Processes, and Wizard</li>
+</ul>
+<p>  - MRP Wizard 六步驟：Scenario Selection → Scenario Details → Item Selection → Inventory Data Source → Documents Data Source → MRP Results</p>
+<ul>
+<li><strong>Examples of Working with MRP</strong>：</li>
+</ul>
+<p>  - Cumulative Lead Time Calculations（累計前置時間計算）</p>
+<p>  - Holidays, Lead Time, and Order Interval in MRP Calculations</p>
+<p>  - BOMs and Future Data in MRP Planning</p>
+<p>  - Order Recommendations（訂單建議）</p>
+<p>  - Inventory Transfer Request（庫存移轉請求）</p>
+<ul>
+<li><strong>Warehouse Selection and Recommendation Algorithm</strong>（倉庫選擇與建議演算法）</li>
+<li><strong>Generating Documents from Saved Recommendations</strong>（從儲存的建議產生文件）</li>
+</ul>
+<h3>操作入口</h3>
+<ul>
+<li>SAP 主選單 → Modules → Materials → MRP（或 Resources → MRP）</li>
+<li>搭配《SAP Business One 10.0 Application Help》的 MRP 相關頁面使用</li>
+</ul>
+<h2>搭配資源</h2>
+<ul>
+<li>官方影片：SAP Business One - MRP Overview Demo in 10 Minutes（<a href="https://www.youtube.com/watch?v=y_FB9h2b4AM）" target="_blank" rel="noopener">https://www.youtube.com/watch?v=y_FB9h2b4AM）</a></li>
+<li>SAP Learning TB1000 課程章節：Running the Production and MRP Processes（<a href="https://learning.sap.com/courses/managing-logistics-in-sap-business-one/running-the-production-and-mrp-processes）" target="_blank" rel="noopener">https://learning.sap.com/courses/managing-logistics-in-sap-business-one/running-the-production-and-mrp-processes）</a></li>
+<li>示範資料庫（Localized Demo Databases，於 SAP Help Portal 下載）可實際演練</li>
+</ul></div>
+          <a class="src" href="https://help.sap.com/doc/df83341c66ca42f492d7c5f611b042a8/10.0/en-US/How_to_Configure_and_Use_MRP_in_SAP_Business_One.pdf" target="_blank" rel="noopener">原始來源 ↗</a>
+        </div>
+      </details>
+      <details class="card">
+        <summary>
+          <span class="badge tag-web">網頁</span>
+          <span class="card-title">SAP Business One 核心模組總覽（Synesis 完整指南）</span>
+          <span class="card-date">2026-02-22</span>
+        </summary>
+        <div class="card-body">
+          <p class="summary">SAP B1 已獲全球超過 83,000 家企業採用。它將財務、CRM、庫存、銷售與營運整合進單一系統，消除資料孤島（data silos）——每筆交易都流動於統一資料庫，讓主管單位即時掌握全貌，並免除重複輸入。</p>
+          <div class="md-content"><h2>SAP Business One 核心模組總覽（Synesis International 完整指南）</h2>
+<p>SAP B1 已獲全球超過 83,000 家企業採用。它將財務、CRM、庫存、銷售與營運整合進單一系統，消除資料孤島（data silos）——每筆交易都流動於統一資料庫，讓主管單位即時掌握全貌，並免除重複輸入。</p>
+<h2>模組一覽表</h2>
+<p>| 模組 | 關鍵功能 |</p>
+<p>|------|----------|</p>
+<p>| <strong>Financials 財務</strong> | 總帳、應收應付、多幣別、預算、固定資產、銀行與對帳 |</p>
+<p>| <strong>Sales and CRM 銷售與 CRM</strong> | 報價、銷售訂單、出貨、發票、商業機會、活動與客戶定價 |</p>
+<p>| <strong>Purchasing 採購</strong> | 採購申請、採購訂單、收貨、到岸成本（landed costs）、供應商管理 |</p>
+<p>| <strong>Inventory and warehouse 庫存與倉儲</strong> | 多倉庫與貨位、批號與序號、循環盤點、物料成本計價 |</p>
+<p>| <strong>Production and MRP 生產與 MRP</strong> | 物料清單（BOM）、生產訂單、物料需求規劃、組件發料 |</p>
+<p>| <strong>Service 服務</strong> | 服務合約、設備卡、服務呼叫、保固追蹤 |</p>
+<p>| <strong>Reporting and analytics 報表與分析</strong> | Crystal Reports、儀表板、SAP HANA 即時分析 |</p>
+<p>| <strong>Web client and mobile</strong> | 瀏覽器存取、行動App、開放 API（Service Layer）整合 |</p>
+<h2>財務管理（Financial Management）</h2>
+<ul>
+<li>完整總帳：分錄、科目管理、預算追蹤</li>
+<li>應收應付與採購/銷售模組緊密整合——每張發票、付款、銷貨退回都即時更新財務狀態</li>
+<li><strong>多幣別</strong>：支援國際交易，自動匯率更新</li>
+<li><strong>銀行模組</strong>：對帳、付款處理、現金流預測</li>
+<li><strong>固定資產</strong>：折舊、估值、處置的全生命週期追蹤</li>
+<li>原生支援 28 種語言、50+ 國家在地化</li>
+</ul>
+<h2>銷售與配銷（Sales and Distribution）</h2>
+<ul>
+<li>完整 order-to-cash 週期：報價 → 訂單 → 出貨 → 發票</li>
+<li>報價管理：定價規則、折扣結構、出貨條件</li>
+<li>報價轉訂單時自動檢查庫存可用性、依庫存與生產排程計算交期、產出倉庫揀貨文件</li>
+<li><strong>定價管理強項</strong>：數量折扣層級、客戶专属價目表、 promotes 折扣、長期合約的一攬子協議（blanket agreements）</li>
+</ul>
+<h2>採購與供應鏈（Purchasing and Procurement）</h2>
+<ul>
+<li>完整 procure-to-pay 週期</li>
+<li>採購申請可由 MRP 自動產生或手動建立</li>
+<li>支援多重審批工作流、供應商評分校驗、含部分收貨與退貨的採購訂單管理</li>
+<li>供應商管理：追蹤供應商表現、比價、依品類維護偏好供應商清單</li>
+<li>收貨流程直接整合庫存與會計——每次收貨同時更新庫存水位、估值與應付帳款</li>
+</ul>
+<h2>庫存與倉儲管理（Inventory and Warehouse）</h2>
+<ul>
+<li>支援多倉庫、貨位（bin locations）、序號與批號追蹤</li>
+<li>計價方法：移動平均、FIFO、批号专属、標準成本</li>
+<li>倉庫間移轉具完整稽核軌跡</li>
+<li><strong>循環盤點（cycle count）</strong>：依區域/品類/ABC 分類定期盤點，不需停產即可維持準確度</li>
+</ul>
+<p>| 庫存功能 | 作用 | 製造業效益 |</p>
+<p>|----------|------|-----------|</p>
+<p>| 序號與批號追蹤 | 從收貨到出貨追蹤單項或生產批次 | 召回、合規、品質稽核的完整追溯 |</p>
+<p>| 多倉庫 | 以貨位層級管理不限數量的倉庫 | 優化儲存、縮短揀貨時間 |</p>
+<p>| 庫存估值 | 移動平均/FIFO/批号/標準成本 | 精確的銷貨成本與邊際分析 |</p>
+<p>| 循環盤點 | 依區域/品類/ABC 定期盤點 | 不停產維持準確度 |</p>
+<p>| 揀貨與包裝 | 由銷售訂單產生揀貨單與裝箱單 | 簡化履約、減少出貨錯誤 |</p>
+<h2>生產規劃與 MRP（Production Planning and MRP）</h2>
+<ul>
+<li>多層 BOM：定義每個成品所需的原料、半成品與人工</li>
+<li>生產訂單可手動建立，或由 MRP 執行自動產生（分析需求預測、目前庫存水位、前置時間、安全庫存）</li>
+<li><strong>MRP 精靈</strong>：規劃人員逐步產生採購與生產建議；考慮未結銷售訂單、現有採購單、進行中生產訂單、最小訂量</li>
+<li><strong>產能規劃（resource capacity planning）</strong>：避免過度承諾設備或人力</li>
+<li><strong>製程路線（routing）</strong>：描繪車間作業順序</li>
+</ul>
+<h2>CRM</h2>
+<ul>
+<li>內建 CRM，提供 360 度客戶互動視圖</li>
+<li><strong>_lead management_</strong>：從首次接觸、資格確認到商業機會</li>
+<li><strong>機會管道（opportunity pipeline）</strong>：依階段、機率、成交日可視化預測預期營收</li>
+<li><strong>活動管理</strong>：記錄電話、會議、Email、任務</li>
+<li>服務合約與保固：到期追蹤、自動續約提醒</li>
+</ul>
+<h2>報表與進階分析</h2>
+<ul>
+<li>內建儀表板：拖放式 KPI、趨勢分析、從彙總數字 drill-down 到明細交易</li>
+<li>視覺化查詢 builder（不需寫程式）</li>
+<li>整合 SAP Crystal Reports（像素級精准報表）與 Microsoft Power BI</li>
+<li>Web Client 的 linked views 內容分析</li>
+</ul>
+<h2>服務管理（Service Management）</h2>
+<ul>
+<li>服務呼叫：優先級、指派技師、追蹤至解決</li>
+<li>知識庫：儲存常見問題解決方案</li>
+<li>服務合約：定義回應時間承諾與涵蓋設備，SLA 有風險時自動升級</li>
+</ul>
+<h2>客製化與延展</h2>
+<ul>
+<li>使用者自訂欄位與資料表（UDF/UDT）：不需修改核心系統即可新增資料</li>
+<li>自訂警示與審批工作流自動化商業規則</li>
+</ul></div>
+          <a class="src" href="https://www.synesisintl.com/blog/sap-business-one-features-modules-guide.html" target="_blank" rel="noopener">原始來源 ↗</a>
+        </div>
+      </details>
+      <details class="card">
+        <summary>
+          <span class="badge tag-vid">影片</span>
+          <span class="card-title">SAP Business One 10.0 官方 YouTube：Feature Clips 播放清單（22 支）</span>
+          <span class="card-date">（清單持續新增；10.0 發布後建立）</span>
+        </summary>
+        <div class="card-body">
+          <p class="summary">SAP Business One 官方 YouTube 頻道的 10.0 feature clips 合集，共 22 支影片、約 103,000 次觀看。每支影片聚焦一個功能 Enhancement，適合作為模組功能的快速巡禮。</p>
+          <div class="md-content"><h2>SAP Business One 10.0 官方 YouTube Feature Clips 播放清單</h2>
+<p>SAP Business One 官方 YouTube 頻道的 10.0 feature clips 合集，共 22 支影片、約 103,000 次觀看。每支影片聚焦一個功能 Enhancement，適合作為模組功能的快速巡禮。</p>
+<h2>已知內容（取自搜尋收錄）</h2>
+<ul>
+<li><strong>Inventory Enhancements</strong>：序號與批號管理 Enhancement（Serial &amp; Batch Number Management Enhancements）等</li>
+<li>其他 clips 涵蓋 10.0 各模組的新功能（Sales、Purchasing、Finance、Banking、Extensibility 等；對照 SAP Help Portal 的「What's New (Video)」四支彙總影片：AI / Sales-Purchasing-Inventory-Logistics / Accounting-Payments-Cross Module / Reports-Banking-Extensibility）</li>
+</ul>
+<h2>相關官方頻道資源</h2>
+<ul>
+<li>官方頻道：<a href="https://www.youtube.com/businessonesap/videos（客戶成功案例、訓練、產品資訊）" target="_blank" rel="noopener">https://www.youtube.com/businessonesap/videos（客戶成功案例、訓練、產品資訊）</a></li>
+<li>Version 10 Videos 播放清單：<a href="https://www.youtube.com/playlist?list=PLPRBPACWWZOuzIgcmqDk6Lm2mvZ4flCGW" target="_blank" rel="noopener">https://www.youtube.com/playlist?list=PLPRBPACWWZOuzIgcmqDk6Lm2mvZ4flCGW</a></li>
+<li>SAP B1 Full Training 播放清單（第三方訓練合集）：<a href="https://www.youtube.com/playlist?list=PLUJtzrz59H6N1DNZUFmzc5WSjXISCSnm5" target="_blank" rel="noopener">https://www.youtube.com/playlist?list=PLUJtzrz59H6N1DNZUFmzc5WSjXISCSnm5</a></li>
+<li>MRP &amp; Production 主題清單（aclaros）：<a href="https://www.youtube.com/playlist?list=PL_JKGvNq7moYMFD9yOIDS1Z4KENJs40w0" target="_blank" rel="noopener">https://www.youtube.com/playlist?list=PL_JKGvNq7moYMFD9yOIDS1Z4KENJs40w0</a></li>
+</ul>
+<h2>使用建議</h2>
+<ul>
+<li>每支 clip 短（約數分鐘），適合導入前讓業務使用者快速認識 10.0 新介面與新功能</li>
+<li>搭配 SAP Help Portal「What's New in SAP Business One 10.0」文字版對照</li>
+</ul></div>
+          <a class="src" href="https://www.youtube.com/playlist?list=PLMdHXbewhZ2SPRH1lMtwxXycl3DHv8zSG" target="_blank" rel="noopener">原始來源 ↗</a>
+        </div>
+      </details>
+      <details class="card">
+        <summary>
+          <span class="badge tag-vid">影片</span>
+          <span class="card-title">SAP Business One - MRP Overview Demo in 10 Minutes（aclaros 影片逐字稿歸納）</span>
+          <span class="card-date">2022-08-03</span>
+        </summary>
+        <div class="card-body">
+          <p class="summary">&gt; 來源：aclaros（SAP B1 合作夥伴）官方教學影片，2022-08-03。以下重點由字幕逐字稿歸納。</p>
+          <div class="md-content"><h2>SAP Business One - MRP Overview Demo in 10 Minutes（影片逐字稿歸納）</h2>
+<p>&gt; 來源：aclaros（SAP B1 合作夥伴）官方教學影片，2022-08-03。以下重點由字幕逐字稿歸納。</p>
+<h2>MRP 是什麼</h2>
+<p>物料需求規劃（MRP）是一組規劃技術，考慮：</p>
+<ul>
+<li>现有库存水位</li>
+<li>過去、現在與未来的庫存需求與供給</li>
+</ul>
+<p>以計算庫存需要在什麼時候採購或生產。考量因素包括：</p>
+<ul>
+<li><strong>最小訂量（Minimum Order Quantities）</strong></li>
+<li><strong>訂量間隔（Order Intervals）</strong></li>
+<li><strong>前置時間（Lead Times）</strong>與容忍天數（tolerance days）</li>
+</ul>
+<p>MRP 執行（run）的輸出：</p>
+<ul>
+<li>一組「重新訂貨或生產物料」的建議（recommendations）</li>
+<li>對即將逾期物料（past due）的警示（alerts）</li>
+</ul>
+<p>根據 MRP 結果可以加速物料到達、透過排程變更吸收生產 delays。</p>
+<h2>MRP 前導：物料主資料（Item Master Data）必要条件</h2>
+<p>1. <strong>MRP 相關 flag</strong>：物料必須標記為 MRP-relevant。持續採購/備貨的物料通常要標記；特殊訂單、稀少物料可能不標記（可能需要預付款或其他管控）</p>
+<p>2. <strong>採購方法（Procurement Method）</strong>：決定 MRP 建議是採購訂單（外購品）還是生產訂單（自製品）</p>
+<p>3. <strong>偏好供應商（Preferred Vendor）</strong>：外購品預設向偏好供應商採購（建立 PO 時可更改）</p>
+<p>4. <strong>Order Interval</strong>：因供應商協議或生產限制需固定間隔採購時設定</p>
+<p>5. <strong>Order Multiple</strong>：因包裝需求需按特定倍數採購/生產時設定（避免拆箱）</p>
+<p>6. <strong>Lead Time 與 Tolerance Days</strong>：納入供應商運送時間或所需生產天數——對判斷能否滿足客戶需求日關鍵</p>
+<p>7. <strong>最小/最大庫存水位</strong>：可在物料層級或倉庫層級設定</p>
+<h2>MRP 精靈（Wizard）六步驟</h2>
+<p>1. <strong>場景（Scenario）</strong>：定義新場景或選取既有場景。可為不同目的建不同場景（如：採購原料與包裝 vs 生產成品）</p>
+<p>2. <strong>場景細節與時間範圍</strong>：規劃期間、檢視週期；可決定公司日曆（holiday calendars）是否影響生產/採購訂單的釋放日或到期日。自製品預設考慮<strong>累計前置時間（cumulative lead times）</strong>；也可忽略（所有釋放日 ASAP，不考慮組件何時到達）</p>
+<p>3. <strong>選取物料</strong>：依物料群組（item group）、屬性、使用者自訂欄位或偏好供應商選取要建議的物料</p>
+<p>4. <strong>庫存資料來源</strong>：決定以合併公司視圖或特定倉庫檢視庫存/需求/供給；可排除特定倉庫（如退貨倉的庫存不可銷售）</p>
+<p>5. <strong>文件資料來源</strong>：定義要納入的需求與供給來源——所有產生需求/供給的文件、銷售預測、庫存水位控制都可選</p>
+<p>   - <strong>智能預測（Intelligent Forecast）</strong>：可手動輸入銷售預測，也可用智能预测功能產生——基於歷史銷售模式，分析季節性或指數增長來預測未來銷售；可操縱歷史銷售、檢視「若過去跑預測 SAP 會建議什麼」，以建立對預測演算法的信心或依需求調整</p>
+<p>6. <strong>MRP 結果</strong>：產出建議。執行前可選擇讓 SAP 建議「採購訂單」或「採購申請」（若公司有獨立的請購流程，可統一 consolidating）</p>
+<h2>學習建議</h2>
+<ul>
+<li>使用 SAP B1 示範資料庫（demo database）實際操作案例</li>
+<li>搭配 SAP Help Portal 的《How to Configure and Use MRP in SAP Business One》PDF 指南</li>
+</ul></div>
+          <a class="src" href="https://www.youtube.com/watch?v=y_FB9h2b4AM" target="_blank" rel="noopener">原始來源 ↗</a>
+        </div>
+      </details>
+      <details class="card">
+        <summary>
+          <span class="badge tag-vid">影片</span>
+          <span class="card-title">SAP Business One 10.0 Demo：核心模組與功能解說（SAP 官方頻道影片）</span>
+          <span class="card-date">2026-05-19</span>
+        </summary>
+        <div class="card-body">
+          <p class="summary">&gt; 來源：SAP Business One 官方 YouTube 頻道，2026-05-19 發布。以下重點由自動字幕逐字稿歸納。</p>
+          <div class="md-content"><h2>SAP Business One 10.0 Demo：核心模組與功能解說（影片逐字稿歸納）</h2>
+<p>&gt; 來源：SAP Business One 官方 YouTube 頻道，2026-05-19 發布。以下重點由自動字幕逐字稿歸納。</p>
+<p>影片逐一展示 SAP B1 各核心模組的端到端能力：</p>
+<h2>Administration（管理模組）</h2>
+<ul>
+<li>管理多家公司（multiple companies）</li>
+<li>設定匯率（exchange rates）</li>
+<li>初始系統設定（initial system setup）</li>
+<li>定義工作流與審批流程（workflow and approval processes）</li>
+</ul>
+<h2>Finance（財務模組）</h2>
+<ul>
+<li>科目表（chart of accounts）、日記帳分錄（journal entries）</li>
+<li>固定資產（fixed assets）、預算設定（budget setup）</li>
+</ul>
+<h2>CRM（客戶關係模組）</h2>
+<ul>
+<li>完整整合：管理各項活動、執行行銷活動（campaigns）、產生報價與銷售訂單</li>
+<li><strong>Opportunities Forecast Report（機會預測報表）</strong>：快速overview正在進行的機會；drill-down 可查看夥伴名稱、總發票金額、目前機會價值、機會階段、成交率（closure rate）、關鍵附件</li>
+</ul>
+<h2>Sales（銷售模組）</h2>
+<ul>
+<li>從頭到尾的完整銷售流程：銷售一攬子協議（blanket agreements）、報價、銷售訂單、出貨（deliveries）、開立發票</li>
+<li>提供無縫的資訊流，保持一切有序</li>
+</ul>
+<h2>Purchasing（採購模組）</h2>
+<ul>
+<li>完整採購流程：採購一攬子協議、採購申請、詢價、採購訂單、應付帳款發票</li>
+<li>追蹤到岸成本（landed costs），提供採購全貌</li>
+</ul>
+<h2>Inventory（庫存模組）、Production（生產模組）、MRP、Service（服務模組）、Resources（資源）、Banking（銀行）、Reporting（報表）</h2>
+<ul>
+<li>影片後續各段分別展示 these modules 的標準文件流程與儀表板</li>
+</ul>
+<h2>重點整理</h2>
+<p>1. 所有模組共用同一資料庫，文件間自動銜接（報價→訂單→出貨→發票；申請→詢價→訂單→收貨→發票）</p>
+<p>2. 審批流程（Approval Process）與工作流為跨模組通用能力</p>
+<p>3. 此影片適合作為模組功能的「快速導覽」，搭配 SAP Help Portal 的 Application Help 深入操作</p></div>
+          <a class="src" href="https://www.youtube.com/watch?v=WFDVYbLXz3c" target="_blank" rel="noopener">原始來源 ↗</a>
+        </div>
+      </details>
+      <details class="card">
+        <summary>
+          <span class="badge tag-vid">影片</span>
+          <span class="card-title">SAP B1 10.0 Web Client 導覽（影片逐字稿歸納）</span>
+          <span class="card-date">2025-07-25</span>
+        </summary>
+        <div class="card-body">
+          <p class="summary">&gt; 來源：Project Line（Gerwin）的 Web Client 導覽影片，2025-07-25。以下重點由自動字幕逐字稿歸納。</p>
+          <div class="md-content"><h2>SAP Business One Web Client Tour（Walkthrough &amp; Features Overview，影片逐字稿歸納）</h2>
+<p>&gt; 來源：Project Line（Gerwin）的 Web Client 導覽影片，2025-07-25。以下重點由自動字幕逐字稿歸納。</p>
+<h2>Web Client 定位</h2>
+<ul>
+<li>Web Client 是 SAP B1 的<strong>瀏覽器版本</strong>（browser-based version）</li>
+<li>當時尚未與桌面版完全對等（not yet at full parity），但 <strong>SAP 規劃 2027 年前達成桌面版與 Web Client 完整對等</strong></li>
+<li>已發布延展性工具（extensibility tools）：</li>
+</ul>
+<p>  - 軟體解決方案供應商（ISV）可為 Web Client 建立 add-ons</p>
+<p>  - 夥伴可為 Web Client 建立客製化（customizations）</p>
+<h2>適用對象（官方說法）</h2>
+<ul>
+<li>特別適合業務團隊（sales teams）：直覺設計、儀表板客製化、內建分析，讓使用者能在任何地方工作</li>
+</ul>
+<h2>對導入專案的意義</h2>
+<ul>
+<li>評估部署方式時需一併考慮：哪些使用者用桌面 Client、哪些用 Web Client</li>
+<li>SAP Learning 有專屬課程：Discovering SAP Business One, Web Client Logistics（TB2000）與 Web Client 客製化與分析（TB2900）</li>
+<li>SAP Help Portal 有《User Guide for SAP Business One, Web Client》與 Web Client Extensibility 文件、UI API Reference</li>
+</ul></div>
+          <a class="src" href="https://www.youtube.com/watch?v=4M70_7Ea4Is" target="_blank" rel="noopener">原始來源 ↗</a>
+        </div>
+      </details>
+      <details class="card">
+        <summary>
+          <span class="badge tag-vid">影片</span>
+          <span class="card-title">SAP Business One Production Process Overview Demo（影片逐字稿歸納）</span>
+          <span class="card-date">2022-04-24</span>
+        </summary>
+        <div class="card-body">
+          <p class="summary">&gt; 來源：aclaros 教學影片「SAP Business One Tutorial for Beginners」 Production and Manufacturing 章節，2022-04-24。以下重點由字幕逐字稿歸納。</p>
+          <div class="md-content"><h2>SAP Business One Production Process Overview Demo（10 分鐘內，影片逐字稿歸納）</h2>
+<p>&gt; 來源：aclaros 教學影片「SAP Business One Tutorial for Beginners」 Production and Manufacturing 章節，2022-04-24。以下重點由字幕逐字稿歸納。</p>
+<h2>生產模組適用情境</h2>
+<ul>
+<li>製造成品（finished goods）的公司</li>
+<li>以組合（bundles）銷售物品的公司</li>
+<li>組裝（assembly）業務</li>
+</ul>
+<h2>物料清單（Bill of Materials, BOM）</h2>
+<p>在 BOM 中定義頂層物料（top level item，又稱 finished material / parent）及其組件（components，又稱 child items）。</p>
+<h3>四種 BOM 類型</h3>
+<p>1. <strong>Sales BOM（銷售 BOM）</strong>：僅用於銷售文件，代表一組打包出售的物品；組件數量可變動。銷售文件選取 parent 後所有 children 列為 sub-items；可更新 parent 或 children 數量，但不能刪除 children 或新增 sub-items。毛利（gross profit）僅以 child items 計算</p>
+<p>2. <strong>Assembly BOM（組裝 BOM）</strong>：與 Sales BOM 相似，差異是 children 不出現在銷售文件中（只显示 parent）；加入文件時會更新 children 的庫存水位；毛利計算基準取 children base prices 的加總，顯示在 parent 列</p>
+<p>3. <strong>Template BOM（模板 BOM）</strong>：無限制，parent 與 children 可為任何類型物料；可用於銷售與採購文件；選取 parent 後所有 children 出現，可刪除/新增/複製列並任意修改</p>
+<p>4. <strong>Production BOM（生產 BOM）</strong>：用於生產訂單文件；parent 是成品（finished goods）、children 是組件</p>
+<h2>資源（Resources）</h2>
+<ul>
+<li>資源主資料代表生產中使用的資源：員工工時、機器產能或其他生產所需要素</li>
+<li>關鍵資訊是<strong>產能（capacity）</strong>：顯示資源按日期的可用性（例如某天有多少可用工時）</li>
+<li>建立生產訂單輸入 due date 後，SAP B1 知道該日的可用產能</li>
+</ul>
+<h2>生產訂單（Production Order）流程</h2>
+<p>生产订单文件記錄欲生產的物料、組件及其發料方式。步驟：</p>
+<p>1. 選取生產訂單類型與 parent item</p>
+<p>2. 輸入 parent item 數量</p>
+<p>3. 輸入生產訂單到期日（production completion date）</p>
+<p>4. （可選）將銷售訂單指派給生產訂單</p>
+<p>5. 組件依 BOM 設定出現；可新增/刪除組件、修改基本數量、倉庫與發料方式（issue method）</p>
+<p>6. 新增（Add）生產訂單</p>
+<h3>生產過程</h3>
+<ul>
+<li>生產開始後，開啟生產訂單並將狀態改為 <strong>Released</strong></li>
+<li>手動發料：右鍵 context menu → <strong>Issue Components</strong>（可按 routing stage、物料、資源、倉庫過濾）</li>
+<li>生產結束時：<strong>Report Completion</strong>（右鍵 context menu）——將成品收入庫存並計算生產成本</li>
+</ul>
+<h2>相關官方教材（SAP Learning TB1000）</h2>
+<ul>
+<li>SAP Business One Version 10.0 - Basic Production Process Training（<a href="https://www.youtube.com/watch?v=JAUYkHPhe-g，2022-03-14）：新增生產訂單、完成基本生產流程；組件以" target="_blank" rel="noopener">https://www.youtube.com/watch?v=JAUYkHPhe-g，2022-03-14）：新增生產訂單、完成基本生產流程；組件以</a> Issue for Production 文件發料（Manual 或 Backflush）；Backflush 法在建立 Receipt from Production 時自動發料</li>
+<li>Production Order with Routing（<a href="https://www.youtube.com/watch?v=xsqqLsLUT0E，2022-03-14）：帶製程路線的生產訂單基於含" target="_blank" rel="noopener">https://www.youtube.com/watch?v=xsqqLsLUT0E，2022-03-14）：帶製程路線的生產訂單基於含</a> routing 的 BOM，由 stages 組成；各 stage 可含多個組件列與不同資源；可設定 stage 間依賴並更新 stage 日期；可依產能配置資源</li>
+<li>FUJIFILM MicroChannel Production Module Training（<a href="https://www.youtube.com/watch?v=Guop4bimln8，2020-05-31，57" target="_blank" rel="noopener">https://www.youtube.com/watch?v=Guop4bimln8，2020-05-31，57</a> 分鐘完整版）：章節含系統初始化、資源主資料、產能規劃、BOM 類型、管理 BOM 組件、標準成本管理、建立生產訂單、發料與收料、拆卸與重工（disassembly and rework）、報表與 make-to-order</li>
+</ul></div>
+          <a class="src" href="https://www.youtube.com/watch?v=KFQGQ0_IN2U" target="_blank" rel="noopener">原始來源 ↗</a>
+        </div>
+      </details>
+      <details class="card">
+        <summary>
+          <span class="badge tag-web">網頁</span>
+          <span class="card-title">SAP Business One 模組功能對照（SAP 官方 features 頁 + 合作夥伴整理）</span>
+          <span class="card-date">SAP 官方頁持續更新；illbejiggered 2021-01-04；Sterling 簡報 2020-06</span>
+        </summary>
+        <div class="card-body">
+          <p class="summary">&gt; 注意：sap.com 官方 features 頁在本環境被 Akamai 挡（Access Denied），以下內容取自搜尋引擎收錄的官方頁摘要，並与合作夥伴（Ochiba/illbejiggered/Sterling）的整理相互印證。</p>
+          <div class="md-content"><h2>SAP Business One 模組功能對照（多來源彙整）</h2>
+<p>&gt; 注意：sap.com 官方 features 頁在本環境被 Akamai 挡（Access Denied），以下內容取自搜尋引擎收錄的官方頁摘要，並与合作夥伴（Ochiba/illbejiggered/Sterling）的整理相互印證。</p>
+<h2>官方八大solution區塊（SAP features 頁）</h2>
+<h3>1. Financial Management 財務管理</h3>
+<ul>
+<li><strong>Accounting 會計</strong>：自動化分錄、應收（AR）、應付（AP）等關鍵流程</li>
+<li><strong>Controlling 控制</strong>：管理現金流、追蹤固定資產、控制預算、監控專案成本</li>
+<li><strong>Fixed asset management 固定資產</strong>：虛擬功能簡化管理，免除重複手動輸入</li>
+<li><strong>Banking and reconciliation 銀行與對帳</strong>：更快處理對帳、銀行對帳單與付款（支票、現金、轉帳）</li>
+<li><strong>Financial reporting and analysis</strong>：從即時資料建立標準或客製報表，改善Business planning與稽核</li>
+</ul>
+<h3>2. Sales and Customer Management 銷售與客戶管理</h3>
+<ul>
+<li><strong>Sales and opportunity management</strong>：追蹤銷售週期所有機會與 lead 活動（首次接触到成交）</li>
+<li><strong>Marketing campaign management</strong>：建立、管理、分析行銷活動，將 prospects 轉為 customers</li>
+<li><strong>Customer management</strong>：與 Microsoft Outlook 同步，單一位置存放所有關鍵客戶資料</li>
+<li><strong>Service management</strong>：有效建立與管理保固合約與服務協議，快速處理服務呼叫</li>
+<li><strong>Reporting and analysis</strong>：用模板設計銷售流程各面向的詳細報表（預測、pipeline 追蹤）</li>
+<li><strong>Mobile sales</strong>：行動無Bound管理</li>
+</ul>
+<h3>3. Purchasing and Inventory Control 採購與庫存控制</h3>
+<ul>
+<li><strong>Procurement 採購</strong>：請購、採購訂單、收貨、退貨管理；文件勾稽（matching）、稽核軌跡、多幣別</li>
+<li><strong>Master data management</strong>：統一介面管理採購明細資料；帳戶餘額與採購分析、價目表與稅務資訊</li>
+<li><strong>Warehouse and accounting integration</strong>：收貨與庫存水位即時同步；可由 PO 或收貨自動建立 AP 發票</li>
+<li><strong>Accounts payable</strong>：規劃物料需求、排定採購、處理 AP 發票/取消/銷貨退回（參照 PO）</li>
+<li><strong>Reporting</strong>：即時資料整合報表，桌面與行動裝置皆可顯示</li>
+</ul>
+<h2>合作夥伴整理的模組明細（Ochiba / illbejiggered）</h2>
+<h3>Accounting and Finance</h3>
+<p>Chart of accounts、Journal entries、Posting templates、Recurring postings、Financial reports、Budget management、Cost accounting、Incoming/Outgoing payments、Payment run、Bank statement processing、Checks &amp; credit cards、Deferred payments、Account reconciliation、Fixed Assets</p>
+<h3>Inventory and Distribution</h3>
+<p>Item management/lists、Price lists（多幣別）、Goods receipts/issues、Inventory transactions、Transfers、Serial/Batch number mgmt、Special prices、Period and volume discounts、Pick and pack、Recurring transactions、Inventory Tracking、Bin Location、Multiple Measurements、Inventory Counting、WMS、Advanced inventory planning、Courier Integration、Container management</p>
+<h3>Production &amp; MRP</h3>
+<p>Bills of material、Item Sets、Production orders、Goods issues/receipts、Production Dashboards、GL Account Determination、Life Cycle Mgmt、Item cost calculation、Forecasts、MRP、Make to order、Order recommendations、Production Routing、Rough cut planning、Finite planning、Product configuration、Engineer to order、Configure to order、Engineering Change Control</p>
+<h3>Sales and Service</h3>
+<p>Opportunity and pipeline Mgmt、CRM、Campaign Mgmt、Blanket agreements、Quotations、Sales orders、Deliveries &amp; Returns、Invoices、Dunning &amp; Customer Mgmt、Gross profit calculation、Service Mgmt/Planning、Customer interactions tracking、Equipment card、Service Dashboards/Contracts、Knowledge database、Service calendar、Service call processing、eCommerce/EPOS Integration、Mobile field service、Resource planning、Planned maintenance、Recurring billing</p>
+<h3>Purchasing and Operations</h3>
+<p>Purchase request、Purchase quotations、Web-enabled RFQ、Purchase orders、Goods receipt POs、Goods returns、A/P Invoice、A/P Reserve Invoice、Down-payment Invoice/Request、Cancel Marketing Documents、A/P credit memos、Landed costs、Intrastat、Supplier price feeds</p>
+<h3>MRP 流程說明（illbejiggered）</h3>
+<p>MRP 將供給與需求 netting（可選擇性納入銷售預測），輸出「何時買什麼、何時造什麼」的建議報表，以滿足預期需求且不缺料——全部依 lead time  backward scheduling。</p>
+<h3>銷售/採購標準流程（illbejiggered）</h3>
+<ul>
+<li>Sales – A/R：Quotation &gt; Order &gt; Delivery &gt; AR Invoice（可手動或大量開發票；含銷售分析、銷貨退回、will call pickups、完整銷售稽核追蹤 Relationship Map、Available to Promise）</li>
+<li>Purchasing – A/P：Quotation &gt; Order &gt; GRPO &gt; AP Invoice（三單勾稽 3-way matching；PO 可由 MRP 產生、手動輸入、或由銷售訂單直接產生；可進倉或 dropship）</li>
+</ul></div>
+          <a class="src" href="https://www.sap.com/products/erp/business-one/features.html；https://businessoneexperts.co.uk/sap-business-one-core-modules/；https://www.illbejiggered.com/2021/01/04/sap-business-one-core-modules/；https://www.sterling-team.com/wp-content/uploads/2020/06/2020-06-Introduction_to_SAP_Business_One-ver-10.pdf" target="_blank" rel="noopener">原始來源 ↗</a>
+        </div>
+      </details></div>
+
+  <footer>更新時間：2026-12-19 ｜ 資料來源：SAP 官方文件、合作夥伴教學、YouTube 影片（逐字稿歸納）<br>本頁面由 SAP_WORKER 自動收集整理</footer>
+</div>
+<script>
+function filterCards(q) {
+  q = q.trim().toLowerCase();
+  document.querySelectorAll(".card").forEach(c => {
+    c.style.display = (!q || c.textContent.toLowerCase().includes(q)) ? "" : "none";
+  });
+}
+</script>
+</body>
+</html>
