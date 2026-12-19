@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAP B1 10.0 來源資料與連結</title>
+<style>
+  :root {
+    --bg: #0f1419; --card: #1a2129; --border: #2d3a47;
+    --text: #d8dee6; --text-dim: #8b98a5; --accent: #4da3ff; --accent2: #ffb454;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text);
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    line-height: 1.7; padding: 20px 14px 80px; }
+  .container { max-width: 900px; margin: 0 auto; }
+  header { text-align: center; padding: 22px 0 6px; }
+  header h1 { font-size: 1.45em; color: #fff; }
+  header .sub { color: var(--text-dim); margin-top: 6px; font-size: 0.92em; }
+  .back { display: inline-block; margin: 14px auto 0; text-align: center;
+    background: #17324d; border: 1px solid #2e5a80; color: #9fd3ff;
+    text-decoration: none; padding: 8px 16px; border-radius: 10px; font-size: 0.95em; }
+  .stats { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 18px; text-align: center; }
+  .stat .num { font-size: 1.3em; font-weight: 700; color: var(--accent); }
+  .stat .lbl { font-size: 0.75em; color: var(--text-dim); }
+  .sgroup { margin: 24px 0 8px; }
+  .sgroup h3 { color: var(--accent2); font-size: 1.08em; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  .sgroup h3 small { color: var(--text-dim); font-size: 0.7em; }
+  .srows { margin-top: 8px; }
+  .srow {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 14px; margin-bottom: 8px; display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline;
+  }
+  .srow.extra { opacity: 0.85; }
+  .stype { font-size: 0.72em; background: #232f3d; color: var(--text-dim); padding: 2px 9px; border-radius: 20px; white-space: nowrap; }
+  .stitle { font-weight: 600; color: #fff; flex: 1; min-width: 220px; font-size: 0.95em; }
+  .surl { color: var(--accent); font-size: 0.85em; word-break: break-all; }
+  .sdate { color: var(--text-dim); font-size: 0.8em; white-space: nowrap; }
+  .srow.extra .surl { color: var(--accent2); }
+  .notes { background: #1b232c; border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin: 26px 0; }
+  .notes h3 { color: var(--accent2); font-size: 1em; margin-bottom: 6px; }
+  .notes ul { margin: 6px 0 0 20px; font-size: 0.9em; color: #b9c4cf; }
+  footer { text-align: center; color: var(--text-dim); font-size: 0.8em; margin-top: 40px; }
+  @media (max-width: 600px) {
+    body { padding: 12px 8px 60px; }
+    header h1 { font-size: 1.2em; }
+    .stitle { min-width: 140px; font-size: 0.9em; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>📚 SAP Business One 10.0 來源資料與連結</h1>
+    <div class="sub">所有收集資料的原始出處、網域分類與補充資源</div>
+  </header>
+  <a class="back" href="index.html">← 回彙整頁（index.html）</a>
+  <div class="stats">
+    <div class="stat"><div class="num">14</div><div class="lbl">資料筆數</div></div>
+    <div class="stat"><div class="num">5</div><div class="lbl">官方文件</div></div>
+    <div class="stat"><div class="num">8</div><div class="lbl">合作夥伴</div></div>
+    <div class="stat"><div class="num">9</div><div class="lbl">YouTube</div></div>
+    <div class="stat"><div class="num">22</div><div class="lbl">連結總數</div></div>
+  </div>
+
+  <div class="sgroup"><h3>📄 SAP 官方文件 <small>（5）</small></h3><div class="srows">
+      <div class="srow">
+        <span class="stype">網頁</span>
+        <span class="stitle">SAP AIP（Accelerated Implementation Program）導入方法論：五階段流程</span>
+        <a class="surl" href="https://help.sap.com/doc/saphelpiis_hc_b1_image_repository_consultant_training_basic_b1_90_tb1200_01_01_pdf/9.0/en-US/B1_90_TB1200_01_01.pdf" target="_blank" rel="noopener">help.sap.com ↗</a>
+        <span class="sdate">（SAP 標準方法論，10.0 沿用）</span>
+      </div>
+      <div class="srow">
+        <span class="stype">網頁</span>
+        <span class="stitle">SAP Business One 10.0 官方文件總覽（SAP Help Portal）</span>
+        <a class="surl" href="https://help.sap.com/docs/r/product/SAP_BUSINESS_ONE/10.0/en-US" target="_blank" rel="noopener">help.sap.com ↗</a>
+        <span class="sdate">持續更新（官方文件入口）</span>
+      </div>
+      <div class="srow">
+        <span class="stype">網頁</span>
+        <span class="stitle">SAP Learning Journey：Implementing SAP Business One（官方導入學習旅程）</span>
+        <a class="surl" href="https://learning.sap.com/learning-journeys/implementing-sap-business-one" target="_blank" rel="noopener">learning.sap.com ↗</a>
+        <span class="sdate">（官方學習平台，持續更新）</span>
+      </div>
+      <div class="srow">
+        <span class="stype">PDF</span>
+        <span class="stitle">How to Configure and Use MRP in SAP Business One（SAP 官方 How-to Guide）</span>
+        <a class="surl" href="https://help.sap.com/doc/df83341c66ca42f492d7c5f611b042a8/10.0/en-US/How_to_Configure_and_Use_MRP_in_SAP_Business_One.pdf" target="_blank" rel="noopener">help.sap.com ↗</a>
+        <span class="sdate">10.0 版本指南（持續更新）</span>
+      </div>
+      <div class="srow">
+        <span class="stype">網頁</span>
+        <span class="stitle">SAP Business One 模組功能對照（SAP 官方 features 頁 + 合作夥伴整理）</span>
+        <a class="surl" href="https://www.sap.com/products/erp/business-one/features.html" target="_blank" rel="noopener">www.sap.com ↗</a>
+        <span class="sdate">SAP 官方頁持續更新；illbejiggered 2021-01-04；Sterling 簡報 2020-06</span>
+      </div></div></div><div class="sgroup"><h3>🤝 合作夥伴與社群 <small>（8）</small></h3><div class="srows">
+      <div class="srow">
+        <span class="stype">網頁</span>
+        <span class="stitle">aclaros：Implementing SAP Business One – Project Preparation（專案準備階段详解）</span>
+        <a class="surl" href="https://aclaros.com/blog/implementing-sap-business-one-project-preparation-the-foundation/" target="_blank" rel="noopener">aclaros.com ↗</a>
+        <span class="sdate">2024-05-02</span>
+      </div>
+      <div class="srow">
+        <span class="stype">網頁</span>
+        <span class="stitle">SAP B1 導入五階段與時程、成本要點（多來源彙整）</span>
+        <a class="surl" href="https://aclaros.com/blog/（系列文：Project" target="_blank" rel="noopener">aclaros.com ↗</a>
+        <span class="sdate">2024-05 至 2026-11（各來源）</span>
+      </div>
+      <div class="srow">
+        <span class="stype">網頁</span>
+        <span class="stitle">SAP B1 導入五階段與時程、成本要點（多來源彙整）</span>
+        <a class="surl" href="https://aclaros.com/about/methodology/" target="_blank" rel="noopener">aclaros.com ↗</a>
+        <span class="sdate">2024-05 至 2026-11（各來源）</span>
+      </div>
+      <div class="srow">
+        <span class="stype">PDF</span>
+        <span class="stitle">SAP Business One v10.0 模組與功能清單（ERP Buyers Guide 2025）</span>
+        <a class="surl" href="https://istart.co.nz/wp-content/uploads/2026-08-2025-ERP-Buyers-Guide_SAP_Business_One-9.pdf" target="_blank" rel="noopener">istart.co.nz ↗</a>
+        <span class="sdate">2025-02</span>
+      </div>
+      <div class="srow">
+        <span class="stype">網頁</span>
+        <span class="stitle">SAP Business One 核心模組總覽（Synesis 完整指南）</span>
+        <a class="surl" href="https://www.synesisintl.com/blog/sap-business-one-features-modules-guide.html" target="_blank" rel="noopener">www.synesisintl.com ↗</a>
+        <span class="sdate">2026-02-22</span>
+      </div>
+      <div class="srow">
+        <span class="stype">網頁</span>
+        <span class="stitle">SAP Business One 模組功能對照（SAP 官方 features 頁 + 合作夥伴整理）</span>
+        <a class="surl" href="https://businessoneexperts.co.uk/sap-business-one-core-modules/" target="_blank" rel="noopener">businessoneexperts.co.uk ↗</a>
+        <span class="sdate">SAP 官方頁持續更新；illbejiggered 2021-01-04；Sterling 簡報 2020-06</span>
+      </div>
+      <div class="srow">
+        <span class="stype">網頁</span>
+        <span class="stitle">SAP Business One 模組功能對照（SAP 官方 features 頁 + 合作夥伴整理）</span>
+        <a class="surl" href="https://www.illbejiggered.com/2021/01/04/sap-business-one-core-modules/" target="_blank" rel="noopener">www.illbejiggered.com ↗</a>
+        <span class="sdate">SAP 官方頁持續更新；illbejiggered 2021-01-04；Sterling 簡報 2020-06</span>
+      </div>
+      <div class="srow">
+        <span class="stype">網頁</span>
+        <span class="stitle">SAP Business One 模組功能對照（SAP 官方 features 頁 + 合作夥伴整理）</span>
+        <a class="surl" href="https://www.sterling-team.com/wp-content/uploads/2020/06/2020-06-Introduction_to_SAP_Business_One-ver-10.pdf" target="_blank" rel="noopener">www.sterling-team.com ↗</a>
+        <span class="sdate">SAP 官方頁持續更新；illbejiggered 2021-01-04；Sterling 簡報 2020-06</span>
+      </div></div></div><div class="sgroup"><h3>🎬 YouTube 影片 <small>（9）</small></h3><div class="srows">
+      <div class="srow">
+        <span class="stype">影片</span>
+        <span class="stitle">SAP Business One 10.0 官方 YouTube：Feature Clips 播放清單（22 支）</span>
+        <a class="surl" href="https://www.youtube.com/playlist?list=PLMdHXbewhZ2SPRH1lMtwxXycl3DHv8zSG" target="_blank" rel="noopener">www.youtube.com ↗</a>
+        <span class="sdate">（清單持續新增；10.0 發布後建立）</span>
+      </div>
+      <div class="srow">
+        <span class="stype">影片</span>
+        <span class="stitle">SAP Business One 10.0 Demo：核心模組與功能解說（SAP 官方頻道影片）</span>
+        <a class="surl" href="https://www.youtube.com/watch?v=WFDVYbLXz3c" target="_blank" rel="noopener">www.youtube.com ↗</a>
+        <span class="sdate">2026-05-19</span>
+      </div>
+      <div class="srow">
+        <span class="stype">影片</span>
+        <span class="stitle">SAP B1 10.0 Web Client 導覽（影片逐字稿歸納）</span>
+        <a class="surl" href="https://www.youtube.com/watch?v=4M70_7Ea4Is" target="_blank" rel="noopener">www.youtube.com ↗</a>
+        <span class="sdate">2025-07-25</span>
+      </div>
+      <div class="srow">
+        <span class="stype">影片</span>
+        <span class="stitle">SAP Business One - MRP Overview Demo in 10 Minutes（aclaros 影片逐字稿歸納）</span>
+        <a class="surl" href="https://www.youtube.com/watch?v=y_FB9h2b4AM" target="_blank" rel="noopener">www.youtube.com ↗</a>
+        <span class="sdate">2022-08-03</span>
+      </div>
+      <div class="srow">
+        <span class="stype">影片</span>
+        <span class="stitle">SAP Business One Production Process Overview Demo（影片逐字稿歸納）</span>
+        <a class="surl" href="https://www.youtube.com/watch?v=KFQGQ0_IN2U" target="_blank" rel="noopener">www.youtube.com ↗</a>
+        <span class="sdate">2022-04-24</span>
+      </div>
+      <div class="srow extra">
+        <span class="stype">🎬 播放清單</span>
+        <span class="stitle">官方補充播放清單／頻道（來自 Feature Clips 檔案）</span>
+        <a class="surl" href="https://www.youtube.com/playlist?list=PLPRBPACWWZOuzIgcmqDk6Lm2mvZ4flCGW" target="_blank" rel="noopener">https://www.youtube.com/playlist?list=PLPRBPACWWZOuzIgcmqDk6Lm2mvZ4flCGW ↗</a>
+      </div>
+      <div class="srow extra">
+        <span class="stype">🎬 播放清單</span>
+        <span class="stitle">官方補充播放清單／頻道（來自 Feature Clips 檔案）</span>
+        <a class="surl" href="https://www.youtube.com/playlist?list=PLUJtzrz59H6N1DNZUFmzc5WSjXISCSnm5" target="_blank" rel="noopener">https://www.youtube.com/playlist?list=PLUJtzrz59H6N1DNZUFmzc5WSjXISCSnm5 ↗</a>
+      </div>
+      <div class="srow extra">
+        <span class="stype">🎬 播放清單</span>
+        <span class="stitle">官方補充播放清單／頻道（來自 Feature Clips 檔案）</span>
+        <a class="surl" href="https://www.youtube.com/playlist?list=PL_JKGvNq7moYMFD9yOIDS1Z4KENJs40w0" target="_blank" rel="noopener">https://www.youtube.com/playlist?list=PL_JKGvNq7moYMFD9yOIDS1Z4KENJs40w0 ↗</a>
+      </div>
+      <div class="srow extra">
+        <span class="stype">🎬 播放清單</span>
+        <span class="stitle">官方補充播放清單／頻道（來自 Feature Clips 檔案）</span>
+        <a class="surl" href="https://www.youtube.com/businessonesap/videos" target="_blank" rel="noopener">https://www.youtube.com/businessonesap/videos ↗</a>
+      </div></div></div>
+
+  <div class="sgroup">
+    <h3>🎬 補充資源（官方播放清單與頻道）</h3>
+    <div class="srows"><div class="srow extra"><span class="stype">🎬</span><span class="stitle">補充播放清單／官方頻道</span><a class="surl" href="https://www.youtube.com/playlist?list=PLPRBPACWWZOuzIgcmqDk6Lm2mvZ4flCGW" target="_blank" rel="noopener">www.youtube.com ↗</a></div><div class="srow extra"><span class="stype">🎬</span><span class="stitle">補充播放清單／官方頻道</span><a class="surl" href="https://www.youtube.com/playlist?list=PLUJtzrz59H6N1DNZUFmzc5WSjXISCSnm5" target="_blank" rel="noopener">www.youtube.com ↗</a></div><div class="srow extra"><span class="stype">🎬</span><span class="stitle">補充播放清單／官方頻道</span><a class="surl" href="https://www.youtube.com/playlist?list=PL_JKGvNq7moYMFD9yOIDS1Z4KENJs40w0" target="_blank" rel="noopener">www.youtube.com ↗</a></div><div class="srow extra"><span class="stype">🎬</span><span class="stitle">補充播放清單／官方頻道</span><a class="surl" href="https://www.youtube.com/businessonesap/videos" target="_blank" rel="noopener">www.youtube.com ↗</a></div></div>
+  </div>
+
+  <div class="notes">
+    <h3>📌 註記</h3>
+    <ul>
+      <li>sap.com 官方 features 頁遭 Akamai 阻擋（Access Denied），以搜尋引擎收錄摘要與合作夥伴整理互證。</li>
+      <li>2026-11「Phases, Timeline and Cost」多篇原文未取得完整內文（搜尋摘要層級），無具體 URL 可附。</li>
+      <li>影片以自動字幕/逐字稿歸納重點；本頁列出原始觀看連結。</li>
+      <li>18 個主要 URL 去重後列出；每筆資料的完整 frontmatter 可在 <code>Z:\X300\SAP\</code> 對應 Markdown 檔查閱。</li>
+    </ul>
+  </div>
+
+  <footer>更新：2026-12-19 ｜ 由 SAP_WORKER 生成 ｜ <a href="index.html" style="color:var(--accent)">← 回彙整頁</a></footer>
+</div>
+</body>
+</html>
