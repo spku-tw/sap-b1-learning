@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>gl-03 掛帳模板（Posting Templates）</title>
+<style>
+  :root {{
+    --bg: #0f1419; --card: #1a2129; --border: #2d3a47; --text: #d8dee6;
+    --text-dim: #8b98a5; --accent: #4da3ff; --accent2: #ffb454;
+  }}
+  * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+  body {{ background: var(--bg); color: var(--text);
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    line-height: 1.75; padding: 20px 14px 80px; }}
+  .container {{ max-width: 960px; margin: 0 auto; }}
+  header {{ text-align: center; padding: 22px 0 6px; }}
+  header h1 {{ font-size: 1.4em; color: #fff; }}
+  header .sub {{ color: var(--text-dim); margin-top: 6px; font-size: 0.92em; }}
+  .back {{ display: inline-block; margin: 12px auto 0; text-align: center;
+    background: #17324d; border: 1px solid #2e5a80; color: #9fd3ff;
+    text-decoration: none; padding: 8px 16px; border-radius: 10px; font-size: 0.95em; }}
+  .card {{ background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 18px; margin: 18px 0; }}
+  .card h2 {{ color: #fff; font-size: 1.12em; margin-bottom: 6px; }}
+  .card h2 small {{ color: var(--text-dim); font-size: 0.7em; font-weight: 400; }}
+  .card > p {{ color: var(--text-dim); font-size: 0.92em; }}
+  .card h3 {{ color: var(--accent2); font-size: 1em; margin: 16px 0 8px; }}
+  .card p, .card li, .card td {{ font-size: 0.92em; }}
+  table {{ width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 0.88em; }}
+  th {{ background: #232f3d; color: var(--text-dim); text-align: left; padding: 6px 10px;
+    border: 1px solid var(--border); }}
+  td {{ padding: 6px 10px; border: 1px solid var(--border); vertical-align: top; }}
+  ul, ol {{ margin: 6px 0 12px 24px; }}
+  li {{ margin: 4px 0; }}
+  a {{ color: var(--accent); }}
+  code {{ color: #9fd3ff; }}
+  .linklist {{ list-style: none; margin: 8px 0 12px; }}
+  .linklist li {{ margin: 10px 0; padding: 10px 12px; background: #17232f;
+    border: 1px solid var(--border); border-radius: 10px; }}
+  .linklist .t {{ font-weight: 600; color: #fff; }}
+  .linklist .d {{ color: var(--text-dim); font-size: 0.9em; }}
+  .linklist .go {{ color: var(--accent2); font-size: 0.9em; }}
+  .note {{ background: #1b232c; border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 18px; margin: 20px 0; }}
+  .note h3 {{ color: var(--accent2); font-size: 1em; margin-bottom: 6px; }}
+  .note ul {{ margin: 6px 0 0 20px; font-size: 0.9em; color: #b9c4cf; }}
+  footer {{ text-align: center; color: var(--text-dim); font-size: 0.8em; margin-top: 40px; }}
+  @media (max-width: 600px) {{
+    body {{ padding: 12px 8px 60px; }}
+    header h1 {{ font-size: 1.2em; }}
+    table {{ font-size: 0.82em; }}
+  }}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>gl-03 掛帳模板（Posting Templates）</h1>
+    <div class="sub">SAP Business One 10.0 ｜ 總帳與會計核心（參數・機能・操作介面）</div>
+  </header>
+  <a class="back" href="gl-core.html">← 回 總帳與會計核心</a>
+  
+  <div class="card">
+    <h2>gl-03 掛帳模板（Posting Templates） <small>｜ 總帳與會計核心</small></h2>
+    <p>依交易（收貨/發票/付款/庫存調整等）自動生成財務分錄，定義帳戶判定與金額。</p>
+  </div><div class='card'><h3>⚙️ 參數與設定</h3><table><tr><th style='width:20%'>參數/項目</th><th style='width:28%'>說明</th><th style='width:18%'>範例</th><th style='width:34%'>注意</th></tr><tr><td>模板名稱/類別</td><td>模板識別與適用交易類別</td><td>依交易類別</td><td>避免重疊/衝突</td></tr><tr><td>帳戶判定（Account Determination）</td><td>借/貸帳戶（或依條件判定）</td><td>依交易/項目/倉庫</td><td>可用進階判定（條件）</td></tr><tr><td>金額/計算</td><td>金額來源（交易金額/成本/手動）</td><td>依交易</td><td>多幣別/到岸成本影響</td></tr><tr><td>觸發時機/條件</td><td>何時生成分錄（交易/期間/結帳）</td><td>依設計</td><td>結帳後可能不再生成</td></tr></table></div><div class='card'><h3>🔧 功能</h3><table><tr><th style='width:28%'>功能</th><th style='width:72%'>具體說明</th></tr><tr><td>自動分錄</td><td>交易發生時自動生成 JE（避免手工重複）</td></tr><tr><td>帳戶/維度設定</td><td>指定帳戶、維度、稅項等</td></tr><tr><td>排除/覆蓋</td><td>依條件排除/覆蓋（依版本/設定）</td></tr><tr><td>模板/判定管理</td><td>建立、修改、停用；與進階帳戶判定配合</td></tr></table></div><div class='card'><h3>🖥️ 操作介面</h3><table><tr><th style='width:22%'>項目</th><th style='width:78%'>說明</th></tr><tr><td>畫面/路徑</td><td>財務（Financials）&gt; 總帳（GL）&gt; 掛帳模板（Posting Templates；入口依版本/公司設定）。</td></tr><tr><td>主要欄位</td><td>模板名稱、交易/事件、帳戶判定、金額/計算、條件/範圍、啟用狀態。</td></tr><tr><td>常用按鈕/動作</td><td>新增（New）、修改（Update）、停用/啟用、查看/測試（依版本）。</td></tr><tr><td>操作介面提示</td><td>建立/修改後用測試交易驗證分錄（帳戶/金額/維度）；確認與手動 JE/其他模板不衝突。</td></tr></table></div><div class='card'><h3>🔄 操作步驟</h3><ul><li>新建模板 → 選交易類別 → 設定帳戶判定/金額 → 儲存</li><li>用測試交易驗證分錄</li><li>上線前確認不衝突</li></ul></div><div class='card'><h3>💡 注意事項</h3><ul><li>模板與進階帳戶判定可能同時作用，需理解優先/覆蓋邏輯（依設定）。</li><li>結帳/期間凍結後可能無法生成新分錄。</li></ul></div><div class='card'><h3>📚 來源</h3><ul><li>Synesis 指南（Financial Management）</li><li>ERP Buyers Guide v10.0（Financials）</li><li>SAP Help Portal（GL/Posting Templates 相關）</li></ul></div>
+  <footer>更新：2026-12-19 ｜ 由 SAP_WORKER 生成 ｜ 依 SAP B1 10.0 功能整理（版本/設定可能不同）</footer>
+</div>
+</body>
+</html>

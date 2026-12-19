@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>總帳與會計核心（GL / Accounting Core）</title>
+<style>
+  :root {{
+    --bg: #0f1419; --card: #1a2129; --border: #2d3a47; --text: #d8dee6;
+    --text-dim: #8b98a5; --accent: #4da3ff; --accent2: #ffb454;
+  }}
+  * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+  body {{ background: var(--bg); color: var(--text);
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    line-height: 1.75; padding: 20px 14px 80px; }}
+  .container {{ max-width: 900px; margin: 0 auto; }}
+  header {{ text-align: center; padding: 22px 0 6px; }}
+  header h1 {{ font-size: 1.4em; color: #fff; }}
+  header .sub {{ color: var(--text-dim); margin-top: 6px; font-size: 0.92em; }}
+  .back {{ display: inline-block; margin: 12px auto 0; text-align: center;
+    background: #17324d; border: 1px solid #2e5a80; color: #9fd3ff;
+    text-decoration: none; padding: 8px 16px; border-radius: 10px; font-size: 0.95em; }}
+  .card {{ background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 18px; margin: 18px 0; }}
+  .card h2 {{ color: #fff; font-size: 1.12em; margin-bottom: 6px; }}
+  .card > p {{ color: var(--text-dim); font-size: 0.92em; }}
+  .card h3 {{ color: var(--accent2); font-size: 1em; margin: 16px 0 8px; }}
+  .card p, .card li, .card td {{ font-size: 0.92em; }}
+  table {{ width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 0.88em; }}
+  th {{ background: #232f3d; color: var(--text-dim); text-align: left; padding: 6px 10px;
+    border: 1px solid var(--border); }}
+  td {{ padding: 6px 10px; border: 1px solid var(--border); vertical-align: top; }}
+  ul, ol {{ margin: 6px 0 12px 24px; }}
+  li {{ margin: 4px 0; }}
+  a {{ color: var(--accent); text-decoration: none; }}
+  a:hover {{ text-decoration: underline; }}
+  code {{ color: #9fd3ff; }}
+  .linklist {{ list-style: none; margin: 8px 0 12px; padding: 0; }}
+  .linklist li {{ margin: 10px 0; padding: 12px 14px; background: #17232f;
+    border: 1px solid var(--border); border-radius: 10px; }}
+  .linklist .t {{ font-weight: 600; color: #fff; }}
+  .linklist .d {{ color: var(--text-dim); font-size: 0.9em; }}
+  .linklist .go {{ color: var(--accent2); font-size: 0.9em; white-space: nowrap; }}
+  .note {{ background: #1b232c; border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 18px; margin: 20px 0; }}
+  .note h3 {{ color: var(--accent2); font-size: 1em; margin-bottom: 6px; }}
+  .note ul {{ margin: 6px 0 0 20px; font-size: 0.9em; color: #b9c4cf; }}
+  footer {{ text-align: center; color: var(--text-dim); font-size: 0.8em; margin-top: 40px; }}
+  @media (max-width: 600px) {{
+    body {{ padding: 12px 8px 60px; }}
+    header h1 {{ font-size: 1.2em; }}
+    table {{ font-size: 0.82em; }}
+  }}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>📒 總帳與會計核心（General Ledger / Accounting Core）</h1>
+    <div class="sub">SAP Business One 10.0 ｜ 功能連結 → 後端分頁（參數・機能・操作介面）</div>
+  </header>
+  <a class="back" href="modules.html">← 回各模組詳解（modules.html）</a>
+  
+  <div class="card">
+    <h2>📒 總帳與會計核心（General Ledger / Accounting Core）</h2>
+    <p>本頁把「總帳與會計核心」的各功能整理成<b>連結</b>：點擊任一項目可進入後端分頁，詳盡說明<b>參數/設定、功能、操作介面（畫面/欄位/按鈕）與步驟/注意</b>。</p>
+    <p>深色主題、繁體中文、手機友善（響應式）。版本/設定可能不同，實際請以公司系統與 SAP Help Portal 為準。</p>
+  </div><div class='card'><h3>🔗 功能連結（點擊進入詳情）</h3><ul class='linklist'><li><div class="t"><a href="gl-01-coa.html">科目表（Chart of Accounts）</a> <code>參數：號碼、名稱、類別、範圍、幣別、旗標</code></div><div class="d">定義帳戶結構：號碼/名稱/類別/範圍/幣別；影響報表/結帳/稅務。</div><div class="go"><a href="gl-01-coa.html">詳情（參數・機能・操作介面）→</a></div></li><li><div class="t"><a href="gl-02-je.html">日記帳分錄（Journal Entries）</a> <code>參數：日期/期間、參考/備註、維度、稅項、借貸</code></div><div class="d">手動/批量記帳：帳戶、借貸、維度、稅項；需平衡（總借=總貸）。</div><div class="go"><a href="gl-02-je.html">詳情（參數・機能・操作介面）→</a></div></li><li><div class="t"><a href="gl-03-pt.html">掛帳模板（Posting Templates）</a> <code>參數：模板/類別、帳戶判定、金額、觸發/條件</code></div><div class="d">依交易自動生成分錄：帳戶判定、金額/計算、觸發時機。</div><div class="go"><a href="gl-03-pt.html">詳情（參數・機能・操作介面）→</a></div></li><li><div class="t"><a href="gl-04-recurring.html">定期分錄（Recurring Postings）</a> <code>參數：金額/帳戶、頻率/日曆、起始/結束、條件</code></div><div class="d">例行分錄（折舊/費用分攤）依頻率/期間生成；起始/結束日期。</div><div class="go"><a href="gl-04-recurring.html">詳情（參數・機能・操作介面）→</a></div></li><li><div class="t"><a href="gl-05-adv.html">進階 GL 帳戶判定（Advanced G/L Account Determination）</a> <code>參數：條件、帳戶/借貸、優先/順序、範圍</code></div><div class="d">依條件（物料/倉庫/維度/項目）自動判帳戶；優先/覆蓋。</div><div class="go"><a href="gl-05-adv.html">詳情（參數・機能・操作介面）→</a></div></li><li><div class="t"><a href="gl-06-ob.html">期初餘額（Opening Balances）</a> <code>參數：公司/期間/帳戶、餘額來源、調整/差異</code></div><div class="d">開帳/新公司/年度起點的期初餘額（總帳/子模組）。</div><div class="go"><a href="gl-06-ob.html">詳情（參數・機能・操作介面）→</a></div></li><li><div class="t"><a href="gl-07-closing.html">期末結帳（Year-End Closing）</a> <code>參數：結帳/期間、結帳分錄、凍結/權限、報告/合併</code></div><div class="d">結帳分錄/餘額/期間凍結；確保報表/合併/稅務一致。</div><div class="go"><a href="gl-07-closing.html">詳情（參數・機能・操作介面）→</a></div></li></ul></div><div class='card'><h3>🧩 核心概念（快速了解）</h3><table><tr><th style='width:24%'>概念</th><th style='width:76%'>說明</th></tr><tr><td>總帳（GL）</td><td>會計分錄/帳戶/餘額/結帳的核心；交易（收貨/發票/付款）可自動生成分錄。</td></tr><tr><td>帳戶判定</td><td>決定分錄借/貸帳戶（掛帳模板/進階判定/手動）。</td></tr><tr><td>期間/結帳</td><td>會計期間與結帳（Year-End Closing）；結帳後可能凍結/限制調整。</td></tr><tr><td>稽核</td><td>建立者/時間/調整原因/文件鏈（稽核軌跡）。</td></tr></table></div><div class='card'><h3>🖥️ 操作介面（總覽）</h3><table><tr><th style='width:18%'>區域</th><th style='width:46%'>常見路徑（依版本/設定）</th><th style='width:36%'>常用動作</th></tr><tr><td>科目表</td><td>財務 > 總帳 > 科目表</td><td>新增/修改/刪除/查看/複製</td></tr><tr><td>分錄</td><td>財務 > 總帳 > 日記帳</td><td>新增/儲存/過帳/反轉</td></tr><tr><td>掛帳模板</td><td>財務 > 總帳 > 掛帳模板</td><td>新增/修改/停用/測試</td></tr><tr><td>定期分錄</td><td>財務 > 總帳 > 定期分錄</td><td>新增/修改/停用/查看</td></tr><tr><td>進階判定</td><td>財務 > 總帳 > 進階帳戶判定</td><td>新增/修改條件/測試</td></tr><tr><td>期初餘額</td><td>財務 > 總帳 > 期初餘額（流程依導入）</td><td>輸入/調整/匯入</td></tr><tr><td>結帳</td><td>財務 > 總帳 > 結帳</td><td>執行/查看/報告</td></tr></table></div><div class="note"><h3>📌 注意與缺口</h3><ul>
+  <li>各分頁的「入口/畫面」依版本/公司設定可能不同；以系統為準。</li>
+  <li>結帳/期間凍結後可能無法或受限調整（需權限/流程）。</li>
+  <li>本頁為功能整理，非官方文件；官方以 SAP Help Portal / 教材為準。</li>
+</ul></div><div class="card"><h3>📚 來源</h3><ul>
+  <li>Synesis 核心模組完整指南（Financial Management 章節）</li>
+  <li>ERP Buyers Guide v10.0（Financials 清單）</li>
+  <li>模組功能對照（Accounting and Finance 明細）</li>
+  <li>SAP Help Portal 10.0（How-to Guides / GL 相關）</li>
+  <li>SAP 官方 10.0 Demo 影片（Finance 章節）</li>
+  <li>財務功能詳細整理：<code>模組功能/財務_功能詳細整理.md</code></li>
+</ul></div>
+  <footer>更新：2026-12-19 ｜ 由 SAP_WORKER 生成 ｜ 依 SAP B1 10.0 功能整理（版本/設定可能不同）</footer>
+</div>
+</body>
+</html>

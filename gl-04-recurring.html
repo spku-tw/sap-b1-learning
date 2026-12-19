@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>gl-04 定期分錄（Recurring Postings）</title>
+<style>
+  :root {{
+    --bg: #0f1419; --card: #1a2129; --border: #2d3a47; --text: #d8dee6;
+    --text-dim: #8b98a5; --accent: #4da3ff; --accent2: #ffb454;
+  }}
+  * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+  body {{ background: var(--bg); color: var(--text);
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    line-height: 1.75; padding: 20px 14px 80px; }}
+  .container {{ max-width: 960px; margin: 0 auto; }}
+  header {{ text-align: center; padding: 22px 0 6px; }}
+  header h1 {{ font-size: 1.4em; color: #fff; }}
+  header .sub {{ color: var(--text-dim); margin-top: 6px; font-size: 0.92em; }}
+  .back {{ display: inline-block; margin: 12px auto 0; text-align: center;
+    background: #17324d; border: 1px solid #2e5a80; color: #9fd3ff;
+    text-decoration: none; padding: 8px 16px; border-radius: 10px; font-size: 0.95em; }}
+  .card {{ background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 18px; margin: 18px 0; }}
+  .card h2 {{ color: #fff; font-size: 1.12em; margin-bottom: 6px; }}
+  .card h2 small {{ color: var(--text-dim); font-size: 0.7em; font-weight: 400; }}
+  .card > p {{ color: var(--text-dim); font-size: 0.92em; }}
+  .card h3 {{ color: var(--accent2); font-size: 1em; margin: 16px 0 8px; }}
+  .card p, .card li, .card td {{ font-size: 0.92em; }}
+  table {{ width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 0.88em; }}
+  th {{ background: #232f3d; color: var(--text-dim); text-align: left; padding: 6px 10px;
+    border: 1px solid var(--border); }}
+  td {{ padding: 6px 10px; border: 1px solid var(--border); vertical-align: top; }}
+  ul, ol {{ margin: 6px 0 12px 24px; }}
+  li {{ margin: 4px 0; }}
+  a {{ color: var(--accent); }}
+  code {{ color: #9fd3ff; }}
+  .linklist {{ list-style: none; margin: 8px 0 12px; }}
+  .linklist li {{ margin: 10px 0; padding: 10px 12px; background: #17232f;
+    border: 1px solid var(--border); border-radius: 10px; }}
+  .linklist .t {{ font-weight: 600; color: #fff; }}
+  .linklist .d {{ color: var(--text-dim); font-size: 0.9em; }}
+  .linklist .go {{ color: var(--accent2); font-size: 0.9em; }}
+  .note {{ background: #1b232c; border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 18px; margin: 20px 0; }}
+  .note h3 {{ color: var(--accent2); font-size: 1em; margin-bottom: 6px; }}
+  .note ul {{ margin: 6px 0 0 20px; font-size: 0.9em; color: #b9c4cf; }}
+  footer {{ text-align: center; color: var(--text-dim); font-size: 0.8em; margin-top: 40px; }}
+  @media (max-width: 600px) {{
+    body {{ padding: 12px 8px 60px; }}
+    header h1 {{ font-size: 1.2em; }}
+    table {{ font-size: 0.82em; }}
+  }}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>gl-04 定期分錄（Recurring Postings）</h1>
+    <div class="sub">SAP Business One 10.0 ｜ 總帳與會計核心（參數・機能・操作介面）</div>
+  </header>
+  <a class="back" href="gl-core.html">← 回 總帳與會計核心</a>
+  
+  <div class="card">
+    <h2>gl-04 定期分錄（Recurring Postings） <small>｜ 總帳與會計核心</small></h2>
+    <p>例行分錄（如折舊、費用分攤）依頻率/期間自動生成，支援起始/結束日期。</p>
+  </div><div class='card'><h3>⚙️ 參數與設定</h3><table><tr><th style='width:20%'>參數/項目</th><th style='width:28%'>說明</th><th style='width:18%'>範例</th><th style='width:34%'>注意</th></tr><tr><td>分錄/金額</td><td>帳戶、借貸、金額（或計算）</td><td>例：折舊/費用</td><td>多幣別/到岸影響</td></tr><tr><td>頻率/日曆</td><td>每日/每週/每月/每季/每年等</td><td>依例行</td><td>會計期間/日曆</td></tr><tr><td>起始/結束日期</td><td>生成期間範圍</td><td>依會計年度</td><td>結帳/凍結限制</td></tr><tr><td>條件/帳戶判定</td><td>是否依條件/帳戶判定</td><td>依設計</td><td>與模板/判定衝突</td></tr></table></div><div class='card'><h3>🔧 功能</h3><table><tr><th style='width:28%'>功能</th><th style='width:72%'>具體說明</th></tr><tr><td>自動生成</td><td>依頻率在期間生成例行分錄</td></tr><tr><td>管理/停止</td><td>修改/停用/刪除（依狀態）</td></tr><tr><td>與結帳/期間</td><td>結帳/凍結後影響生成/調整</td></tr></table></div><div class='card'><h3>🖥️ 操作介面</h3><table><tr><th style='width:22%'>項目</th><th style='width:78%'>說明</th></tr><tr><td>畫面/路徑</td><td>財務（Financials）&gt; 總帳（GL）&gt; 定期分錄（Recurring Postings；入口依版本/公司設定）。</td></tr><tr><td>主要欄位</td><td>名稱/描述、帳戶/借貸、金額、頻率、起始/結束、狀態。</td></tr><tr><td>常用按鈕/動作</td><td>新增（New）、修改（Update）、停用/啟用、查看（View）。</td></tr><tr><td>操作介面提示</td><td>生成後檢查分錄（金額/帳戶/期間）；結帳前確認例行分錄已生成/處理。</td></tr></table></div><div class='card'><h3>🔄 操作步驟</h3><ul><li>新建定期分錄 → 設定帳戶/金額/頻率/日期 → 儲存</li><li>觀察期間生成結果（帳戶/金額/平衡）</li><li>結帳前確認生成狀態/調整</li></ul></div><div class='card'><h3>💡 注意事項</h3><ul><li>頻率/期間與會計年度一致；結帳後可能無法再生成/調整。</li></ul></div><div class='card'><h3>📚 來源</h3><ul><li>Synesis 指南（Financial Management）</li><li>SAP Help Portal（GL/Recurring 相關）</li></ul></div>
+  <footer>更新：2026-12-19 ｜ 由 SAP_WORKER 生成 ｜ 依 SAP B1 10.0 功能整理（版本/設定可能不同）</footer>
+</div>
+</body>
+</html>

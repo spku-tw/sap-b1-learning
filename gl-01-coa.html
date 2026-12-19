@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>gl-01 科目表（Chart of Accounts）</title>
+<style>
+  :root {{
+    --bg: #0f1419; --card: #1a2129; --border: #2d3a47; --text: #d8dee6;
+    --text-dim: #8b98a5; --accent: #4da3ff; --accent2: #ffb454;
+  }}
+  * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+  body {{ background: var(--bg); color: var(--text);
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    line-height: 1.75; padding: 20px 14px 80px; }}
+  .container {{ max-width: 960px; margin: 0 auto; }}
+  header {{ text-align: center; padding: 22px 0 6px; }}
+  header h1 {{ font-size: 1.4em; color: #fff; }}
+  header .sub {{ color: var(--text-dim); margin-top: 6px; font-size: 0.92em; }}
+  .back {{ display: inline-block; margin: 12px auto 0; text-align: center;
+    background: #17324d; border: 1px solid #2e5a80; color: #9fd3ff;
+    text-decoration: none; padding: 8px 16px; border-radius: 10px; font-size: 0.95em; }}
+  .card {{ background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 18px; margin: 18px 0; }}
+  .card h2 {{ color: #fff; font-size: 1.12em; margin-bottom: 6px; }}
+  .card h2 small {{ color: var(--text-dim); font-size: 0.7em; font-weight: 400; }}
+  .card > p {{ color: var(--text-dim); font-size: 0.92em; }}
+  .card h3 {{ color: var(--accent2); font-size: 1em; margin: 16px 0 8px; }}
+  .card p, .card li, .card td {{ font-size: 0.92em; }}
+  table {{ width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 0.88em; }}
+  th {{ background: #232f3d; color: var(--text-dim); text-align: left; padding: 6px 10px;
+    border: 1px solid var(--border); }}
+  td {{ padding: 6px 10px; border: 1px solid var(--border); vertical-align: top; }}
+  ul, ol {{ margin: 6px 0 12px 24px; }}
+  li {{ margin: 4px 0; }}
+  a {{ color: var(--accent); }}
+  code {{ color: #9fd3ff; }}
+  .linklist {{ list-style: none; margin: 8px 0 12px; }}
+  .linklist li {{ margin: 10px 0; padding: 10px 12px; background: #17232f;
+    border: 1px solid var(--border); border-radius: 10px; }}
+  .linklist .t {{ font-weight: 600; color: #fff; }}
+  .linklist .d {{ color: var(--text-dim); font-size: 0.9em; }}
+  .linklist .go {{ color: var(--accent2); font-size: 0.9em; }}
+  .note {{ background: #1b232c; border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 18px; margin: 20px 0; }}
+  .note h3 {{ color: var(--accent2); font-size: 1em; margin-bottom: 6px; }}
+  .note ul {{ margin: 6px 0 0 20px; font-size: 0.9em; color: #b9c4cf; }}
+  footer {{ text-align: center; color: var(--text-dim); font-size: 0.8em; margin-top: 40px; }}
+  @media (max-width: 600px) {{
+    body {{ padding: 12px 8px 60px; }}
+    header h1 {{ font-size: 1.2em; }}
+    table {{ font-size: 0.82em; }}
+  }}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>gl-01 科目表（Chart of Accounts）</h1>
+    <div class="sub">SAP Business One 10.0 ｜ 總帳與會計核心（參數・機能・操作介面）</div>
+  </header>
+  <a class="back" href="gl-core.html">← 回 總帳與會計核心</a>
+  
+  <div class="card">
+    <h2>gl-01 科目表（Chart of Accounts） <small>｜ 總帳與會計核心</small></h2>
+    <p>定義財務帳戶結構：帳戶號碼、名稱、類別、範圍、幣別與是否必須。</p>
+  </div><div class='card'><h3>⚙️ 參數與設定</h3><table><tr><th style='width:20%'>參數/項目</th><th style='width:28%'>說明</th><th style='width:18%'>範例</th><th style='width:34%'>注意</th></tr><tr><td>帳戶號碼（Account No.）</td><td>帳戶編號（依帳戶範圍自動/手動設定）</td><td>例：1000-1999 資產</td><td>編號不可重複；改號需評估影響報表/分錄</td></tr><tr><td>帳戶名稱（Account Name）</td><td>帳戶顯示名稱</td><td>例：現金-銀行</td><td>名稱可修改（部分系統限制）</td></tr><tr><td>帳戶類別（Account Type）</td><td>資產/負債/權益/收入/成本/費用</td><td>依科目性質</td><td>類別影響報表/結帳/稅務處理</td></tr><tr><td>帳戶範圍（Account Range）</td><td>帳號範圍（自動編號用）</td><td>1000-1099</td><td>與帳戶號碼規則一致</td></tr><tr><td>幣別（Currency）</td><td>帳戶記帳幣別</td><td>TWD/多幣別</td><td>多幣別需先設定匯率</td></tr><tr><td>其他旗標（依版本/設定）</td><td>如必須/合併等旗標</td><td>依公司</td><td>影響結帳/報表/稅務</td></tr></table></div><div class='card'><h3>🔧 功能</h3><table><tr><th style='width:28%'>功能</th><th style='width:72%'>具體說明</th></tr><tr><td>新增/修改/刪除/查看帳戶</td><td>維護科目表；刪除受影響分錄/結帳限制。</td></tr><tr><td>帳戶範圍/自動編號</td><td>依範圍自動產生帳號，避免重複。</td></tr><tr><td>帳戶類別與報表</td><td>類別決定出現在損益/資產負債/現金流等報表。</td></tr><tr><td>多幣別帳戶</td><td>支援外幣帳戶（需匯率/換匯設定）。</td></tr></table></div><div class='card'><h3>🖥️ 操作介面</h3><table><tr><th style='width:22%'>項目</th><th style='width:78%'>說明</th></tr><tr><td>畫面/路徑</td><td>財務（Financials）&gt; 總帳（GL）&gt; 科目表（Chart of Accounts）。</td></tr><tr><td>主要欄位</td><td>帳戶號碼、帳戶名稱、帳戶類別、帳戶範圍、幣別、備註（依版本/公司設定）。</td></tr><tr><td>常用按鈕/動作</td><td>新增（New）、修改（Update/Alter）、刪除（Delete）、查看（View）、複製（Copy）、儲存（Update）。</td></tr><tr><td>操作介面提示</td><td>列表可篩選/排序；修改前備註（稽核）；刪除前確認無分錄/結帳依賴。</td></tr></table></div><div class='card'><h3>🔄 操作步驟</h3><ul><li>進入科目表 → 新增 → 填號碼/名稱/類別/範圍/幣別 → 儲存</li><li>依帳戶範圍批量建立（依公司科目結構）</li><li>設定進階帳戶判定（如需）→ 試算</li></ul></div><div class='card'><h3>💡 注意事項</h3><ul><li>刪除帳戶前確認無未結分錄/結帳/報表依賴；多幣別/合併公司需先評估。</li><li>帳號改號可能影響歷史分錄與報表，原則上不改號。</li></ul></div><div class='card'><h3>📚 來源</h3><ul><li>Synesis 指南（Financial Management）</li><li>ERP Buyers Guide v10.0（Financials）</li><li>模組功能對照（Accounting and Finance）</li><li>SAP Help Portal（How-to Guides）</li></ul></div>
+  <footer>更新：2026-12-19 ｜ 由 SAP_WORKER 生成 ｜ 依 SAP B1 10.0 功能整理（版本/設定可能不同）</footer>
+</div>
+</body>
+</html>
