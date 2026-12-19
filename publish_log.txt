@@ -3,3 +3,4 @@
 2026-12-19	https://spku-tw.github.io/sap-b1-learning/	彙整重整(14筆/5分類/快速導覽)
 2026-12-19	https://spku-tw.github.io/sap-b1-learning/	模組重新整理 + 來源頁 sources.html
 2026-12-19	https://spku-tw.github.io/sap-b1-learning/modules.html	新增各模組詳解頁 + 財務功能詳細拆解
+2026-12-19	https://spku-tw.github.io/sap-b1-learning/gl-core.html	新增總帳與會計核心頁 + 7 個後端分頁

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CONFIGURATION（SAP B1 10.0 系統/公司設定）</title>
+<style>
+  :root {{
+    --bg: #0f1419; --card: #1a2129; --border: #2d3a47; --text: #d8dee6;
+    --text-dim: #8b98a5; --accent: #4da3ff; --accent2: #ffb454;
+  }}
+  * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+  body {{ background: var(--bg); color: var(--text);
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    line-height: 1.75; padding: 20px 14px 80px; }}
+  .container {{ max-width: 900px; margin: 0 auto; }}
+  header {{ text-align: center; padding: 22px 0 6px; }}
+  header h1 {{ font-size: 1.4em; color: #fff; }}
+  header .sub {{ color: var(--text-dim); margin-top: 6px; font-size: 0.92em; }}
+  .back {{ display: inline-block; margin: 12px auto 0; text-align: center;
+    background: #17324d; border: 1px solid #2e5a80; color: #9fd3ff;
+    text-decoration: none; padding: 8px 16px; border-radius: 10px; font-size: 0.95em; }}
+  .card {{ background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 18px; margin: 18px 0; }}
+  .card h2 {{ color: #fff; font-size: 1.12em; margin-bottom: 6px; }}
+  .card > p {{ color: var(--text-dim); font-size: 0.92em; }}
+  .card h3 {{ color: var(--accent2); font-size: 1em; margin: 16px 0 8px; }}
+  .card p, .card li, .card td {{ font-size: 0.92em; }}
+  table {{ width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 0.88em; }}
+  th {{ background: #232f3d; color: var(--text-dim); text-align: left; padding: 6px 10px;
+    border: 1px solid var(--border); }}
+  td {{ padding: 6px 10px; border: 1px solid var(--border); vertical-align: top; }}
+  ul, ol {{ margin: 6px 0 12px 24px; }}
+  li {{ margin: 4px 0; }}
+  a {{ color: var(--accent); text-decoration: none; }}
+  a:hover {{ text-decoration: underline; }}
+  code {{ color: #9fd3ff; }}
+  .linklist {{ list-style: none; margin: 8px 0 12px; padding: 0; }}
+  .linklist li {{ margin: 10px 0; padding: 12px 14px; background: #17232f;
+    border: 1px solid var(--border); border-radius: 10px; }}
+  .linklist .t {{ font-weight: 600; color: #fff; }}
+  .linklist .t code {{ color: var(--accent2); }}
+  .linklist .d {{ color: var(--text-dim); font-size: 0.9em; }}
+  .linklist .go {{ color: var(--accent2); font-size: 0.9em; white-space: nowrap; }}
+  .pending li {{ opacity: 0.75; }}
+  .note {{ background: #1b232c; border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 18px; margin: 20px 0; }}
+  .note h3 {{ color: var(--accent2); font-size: 1em; margin-bottom: 6px; }}
+  .note ul {{ margin: 6px 0 0 20px; font-size: 0.9em; color: #b9c4cf; }}
+  footer {{ text-align: center; color: var(--text-dim); font-size: 0.8em; margin-top: 40px; }}
+  @media (max-width: 600px) {{
+    body {{ padding: 12px 8px 60px; }}
+    header h1 {{ font-size: 1.2em; }}
+    table {{ font-size: 0.82em; }}
+  }}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>⚙️ CONFIGURATION（SAP B1 10.0 系統/公司設定）</h1>
+    <div class="sub">Setup / Express / 初始設定 / 使用者 / 授權（後續：工作流、延展/API、升級/維運）</div>
+  </header>
+  <a class="back" href="modules.html">← 回各模組詳解（modules.html）</a>
+  
+  <div class="card">
+    <h2>⚙️ CONFIGURATION（系統/公司設定）</h2>
+    <p>CONFIGURATION 區處理 B1 的<b>系統/公司設定</b>：安裝/Setup、Express 公司建立、初始設定/預設值、使用者/群組/密碼、授權（後續再加工作流/延展/升級）。</p>
+    <p>本頁把各功能的具體說明設為<b>連結</b>：點擊進入後端分頁，詳盡說明<b>參數/設定、功能、操作介面（畫面/欄位/按鈕）與步驟/注意</b>。</p>
+  </div><div class='card'><h3>🔗 功能連結（已建立 5 項）</h3><ul class='linklist'><li><div class="t"><a href="conf-01-setup.html">安裝 / Setup Wizard</a> <code>參數：安裝模式、組件、DB、授權、HA/FP、Site User</code></div><div class="d">安裝/升級（乾淨/既有）、組件（Service Layer/Web Client/EDS）、HA 部署；Setup/Components Wizard。</div><div class="go"><a href="conf-01-setup.html">詳情（參數・機能・操作介面）→</a></div></li><li><div class="t"><a href="conf-02-express.html">Express Configuration Wizard（公司建立）</a> <code>參數：公司資訊、區域/本地化、會計、庫存、BP/銷售/採購、Site User/計畫</code></div><div class="d">用向導建立新公司/資料庫並設定關鍵參數（會計/庫存/業務夥伴/銷售/採購）；key/irreversible settings；Implementation Center 計畫。</div><div class="go"><a href="conf-02-express.html">詳情（參數・機能・操作介面）→</a></div></li><li><div class="t"><a href="conf-03-initial.html">初始設定 / 預設值（Administration &gt; Setup）</a> <code>參數：公司/區域/貨幣/語言、會計、庫存/BP/銷售/採購、使用者/授權、版本文件</code></div><div class="d">Setup 區定義全系統設定/預設值（欄位/defaults）；多為初始化時設定，部分可事後修改。</div><div class="go"><a href="conf-03-initial.html">詳情（參數・機能・操作介面）→</a></div></li><li><div class="t"><a href="conf-04-users.html">使用者 / 使用者群組 / 密碼政策</a> <code>參數：使用者、群組、密碼政策、Super User、偏好/預設</code></div><div class="d">使用者帳戶、使用者群組、super user、密碼政策、偏好；與授權配合。</div><div class="go"><a href="conf-04-users.html">詳情（參數・機能・操作介面）→</a></div></li><li><div class="t"><a href="conf-05-auth.html">授權（Authorizations）</a> <code>參數：授權對象、層級、使用者/群組、UDV 授權、General Auth</code></div><div class="d">依角色/職責授權（Full / Read Only）；UDV 需先授權；General Authorizations/複製/微調。</div><div class="go"><a href="conf-05-auth.html">詳情（參數・機能・操作介面）→</a></div></li></ul></div><div class="card"><h3>🧩 核心概念（快速了解）</h3><table><tr><th style='width:24%'>概念</th><th style='width:76%'>說明</th></tr><tr><td>Setup / Initialization</td><td>Administration 模組的 Setup 區：定義全系統設定/預設值；多為系統初始化時設定。</td></tr><tr><td>Express Configuration</td><td>用向導建立/設定公司（New Using Wizard）；含關鍵/不可逆設定。</td></tr><tr><td>Users / Groups</td><td>使用者、使用者群組、super user、密碼政策（授權另一頁）。</td></tr><tr><td>Authorizations</td><td>Full / Read Only 等授權；UDV 需先授權；General Authorizations 複製/微調。</td></tr><tr><td>Setup vs Configuration</td><td>Setup/初始化（系統層） vs 設定/預設（可部分事後修改）；區域/版本差異大。</td></tr></table></div><div class="card"><h3>🖥️ 操作介面（總覽）</h3><table><tr><th style='width:20%'>區域</th><th style='width:48%'>常見路徑（依版本/設定）</th><th style='width:32%'>常用動作</th></tr><tr><td>安裝/Setup</td><td>Setup Wizard / Components Wizard（安裝程式）</td><td>Next / Install / Finish</td></tr><tr><td>Express</td><td>Change Company → Choose/Create Company → New Using Wizard</td><td>Next / Back / Finish</td></tr><tr><td>初始設定</td><td>Administration > System Initialization / Setup</td><td>修改/更新/查看（依分頁）</td></tr><tr><td>使用者</td><td>Administration > Utilities（Users / User Groups）</td><td>新增/修改/停用/儲存</td></tr><tr><td>授權</td><td>Administration > Utilities > Authorizations</td><td>新增/修改/測試/複製</td></tr></table></div><div class="card"><h3>🕒 待建（後續分頁，尚未建立）</h3><ul class="linklist pending">
+  <li><div class="t">conf-06-workflow.html  工作流 / 審批（Workflow & Approval）</div>
+      <div class="d">跨模組審批/審級/條件/通知（既有資料已有概觀）</div></li>
+  <li><div class="t">conf-07-extensibility.html  延展 / 組件 / API（Extensibility / Components）</div>
+      <div class="d">Service Layer / Web Client / DI·UI API / add-on / MCP / EDS</div></li>
+  <li><div class="t">conf-08-upgrade.html  升級 / 維運（Upgrade / Maintenance）</div>
+      <div class="d">Upgrade 套件、FP、HA、備份/還原、時間同步等</div></li>
+</ul></div><div class="note"><h3>📌 注意與缺口</h3><ul>
+  <li>入口/畫面/欄位依版本/區域/公司設定可能不同；以系統與線上 help 為準。</li>
+  <li>Setup/Express/初始設定多為關鍵或不可逆設定：先備份/評估/測試。</li>
+  <li>本頁為功能整理，非官方文件；官方以 SAP Help Portal / Administrator's Guide / 教材為準。</li>
+  <li>搜尋摘要存於 <code>CONFIGURATION_搜尋整理.md</code>（討論用）。</li>
+</ul></div><div class="card"><h3>📚 來源</h3><ul>
+  <li>SAP Help Portal（Setup / Express Configuration / Defining Authorizations / Installing 10.0 FP 2208+）</li>
+  <li>SAP Learning（Configuration Wizard / Users and User Groups / General Authorizations / Implementation Project scenario）</li>
+  <li>SAP B1 Administrator's Guide (10.0) / How to Define Authorizations in SAP B1 10.0 (PDF)</li>
+  <li>How to Configure the Initial Settings in SAP Business One (8.82 PDF)</li>
+  <li>SAP Community（Create a new company database / Express Configuration）</li>
+  <li>Innormax / Seidor 部落格（roles/permissions 實務，2025-10）</li>
+</ul></div>
+  <footer>更新：2026-12-19 ｜ 由 SAP_WORKER 生成 ｜ 依 SAP B1 10.0 功能整理（版本/設定可能不同）</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>conf-03 初始設定 / 預設值（Administration &gt; Setup）</title>
+<style>
+  :root {{
+    --bg: #0f1419; --card: #1a2129; --border: #2d3a47; --text: #d8dee6;
+    --text-dim: #8b98a5; --accent: #4da3ff; --accent2: #ffb454;
+  }}
+  * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+  body {{ background: var(--bg); color: var(--text);
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    line-height: 1.75; padding: 20px 14px 80px; }}
+  .container {{ max-width: 920px; margin: 0 auto; }}
+  header {{ text-align: center; padding: 22px 0 6px; }}
+  header h1 {{ font-size: 1.4em; color: #fff; }}
+  header .sub {{ color: var(--text-dim); margin-top: 6px; font-size: 0.92em; }}
+  .back {{ display: inline-block; margin: 12px auto 0; text-align: center;
+    background: #17324d; border: 1px solid #2e5a80; color: #9fd3ff;
+    text-decoration: none; padding: 8px 16px; border-radius: 10px; font-size: 0.95em; }}
+  .card {{ background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 18px; margin: 18px 0; }}
+  .card h2 {{ color: #fff; font-size: 1.12em; margin-bottom: 6px; }}
+  .card h2 small {{ color: var(--text-dim); font-size: 0.7em; font-weight: 400; }}
+  .card > p {{ color: var(--text-dim); font-size: 0.92em; }}
+  .card h3 {{ color: var(--accent2); font-size: 1em; margin: 16px 0 8px; }}
+  .card p, .card li, .card td {{ font-size: 0.92em; }}
+  table {{ width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 0.88em; }}
+  th {{ background: #232f3d; color: var(--text-dim); text-align: left; padding: 6px 10px;
+    border: 1px solid var(--border); }}
+  td {{ padding: 6px 10px; border: 1px solid var(--border); vertical-align: top; }}
+  ul, ol {{ margin: 6px 0 12px 24px; }}
+  li {{ margin: 4px 0; }}
+  a {{ color: var(--accent); text-decoration: none; }}
+  a:hover {{ text-decoration: underline; }}
+  code {{ color: #9fd3ff; }}
+  .linklist {{ list-style: none; margin: 8px 0 12px; padding: 0; }}
+  .linklist li {{ margin: 10px 0; padding: 12px 14px; background: #17232f;
+    border: 1px solid var(--border); border-radius: 10px; }}
+  .linklist .t {{ font-weight: 600; color: #fff; }}
+  .linklist .d {{ color: var(--text-dim); font-size: 0.9em; }}
+  .linklist .go {{ color: var(--accent2); font-size: 0.9em; white-space: nowrap; }}
+  .pending {{ color: var(--text-dim); }}
+  .note {{ background: #1b232c; border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 18px; margin: 20px 0; }}
+  .note h3 {{ color: var(--accent2); font-size: 1em; margin-bottom: 6px; }}
+  .note ul {{ margin: 6px 0 0 20px; font-size: 0.9em; color: #b9c4cf; }}
+  footer {{ text-align: center; color: var(--text-dim); font-size: 0.8em; margin-top: 40px; }}
+  @media (max-width: 600px) {{
+    body {{ padding: 12px 8px 60px; }}
+    header h1 {{ font-size: 1.2em; }}
+    table {{ font-size: 0.82em; }}
+  }}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>conf-03 初始設定 / 預設值（Administration &gt; Setup）</h1>
+    <div class="sub">SAP Business One 10.0 ｜ CONFIGURATION（參數・功能・操作介面）</div>
+  </header>
+  <a class="back" href="configuration.html">← 回 CONFIGURATION</a>
+  
+  <div class="card">
+    <h2>conf-03 初始設定 / 預設值（Administration &gt; Setup） <small>｜ CONFIGURATION</small></h2>
+    <p>Administration &gt; Setup：定義 B1 全系統使用的設定/預設值（欄位與 defaults）；多為初始化時設定，部分可事後修改。</p>
+  </div><div class='card'><h3>⚙️ 參數與設定</h3><table><tr><th style='width:20%'>參數/項目</th><th style='width:28%'>說明</th><th style='width:18%'>範例</th><th style='width:34%'>注意</th></tr><tr><td>公司/區域/貨幣/語言</td><td>公司/區域/幣別/語言/時區</td><td>依公司</td><td>影響 UI/報表/稅務</td></tr><tr><td>會計設定</td><td>會計期間/結帳/帳戶/幣別/稅務（依區域）</td><td>依政策</td><td>初始/不可逆</td></tr><tr><td>庫存/業務夥伴/銷售/採購</td><td>初始參數/預設值（依向導/設定）</td><td>依業務</td><td>影響交易/估值</td></tr><tr><td>使用者/授權（相關）</td><td>初始使用者/授權（依流程）</td><td>依公司</td><td>安全性</td></tr><tr><td>版本/區域文件</td><td>8.82 初始設定 PDF（US）/線上 help</td><td>參考</td><td>區域差異</td></tr></table></div><div class='card'><h3>🔧 功能</h3><table><tr><th style='width:28%'>功能</th><th style='width:72%'>具體說明</th></tr><tr><td>設定/預設值</td><td>定義跨模組使用的設定與 defaults</td></tr><tr><td>初始化</td><td>系統初始化時設定（多為不可逆/關鍵）</td></tr><tr><td>事後修改</td><td>部分設定可事後修改（依設定/限制）</td></tr><tr><td>與 Express/Setup 配合</td><td>向導/安裝後的初始設定</td></tr></table></div><div class='card'><h3>🖥️ 操作介面</h3><table><tr><th style='width:22%'>項目</th><th style='width:78%'>說明</th></tr><tr><td>畫面/路徑</td><td>Administration（管理）&gt; System Initialization / Setup（入口依版本/區域；Setup 區為 Administration 模組的一部分）。</td></tr><tr><td>主要欄位</td><td>各子設定分頁（公司/會計/庫存/銷售/採購等）與參數；依版本/區域不同。</td></tr><tr><td>常用按鈕/動作</td><td>修改/更新（依分頁）、查看/測試（依功能）、儲存（依功能）。</td></tr><tr><td>操作介面提示</td><td>先依線上 help/8.82 PDF 對照；初始化/關鍵設定謹慎；測試後上線。</td></tr></table></div><div class='card'><h3>🔄 操作步驟</h3><ul><li>依線上 help/8.82 PDF 對照 → 進入 Setup 相關分頁 → 填設定/預設 → 儲存 → 測試/驗證</li></ul></div><div class='card'><h3>💡 注意事項</h3><ul><li>多為初始化時設定；事後修改可能受限/影響既有資料；區域差異大。</li></ul></div><div class='card'><h3>📚 來源</h3><ul><li>SAP Help Portal（Setup 區）</li><li>How to Configure the Initial Settings in SAP Business One (8.82 PDF)</li><li>SAP B1 Administrator's Guide (10.0)</li></ul></div>
+  <footer>更新：2026-12-19 ｜ 由 SAP_WORKER 生成 ｜ 依 SAP B1 10.0 功能整理（版本/設定可能不同）</footer>
+</div>
+</body>
+</html>

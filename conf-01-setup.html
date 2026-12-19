@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>conf-01 安裝 / Setup Wizard</title>
+<style>
+  :root {{
+    --bg: #0f1419; --card: #1a2129; --border: #2d3a47; --text: #d8dee6;
+    --text-dim: #8b98a5; --accent: #4da3ff; --accent2: #ffb454;
+  }}
+  * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+  body {{ background: var(--bg); color: var(--text);
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    line-height: 1.75; padding: 20px 14px 80px; }}
+  .container {{ max-width: 920px; margin: 0 auto; }}
+  header {{ text-align: center; padding: 22px 0 6px; }}
+  header h1 {{ font-size: 1.4em; color: #fff; }}
+  header .sub {{ color: var(--text-dim); margin-top: 6px; font-size: 0.92em; }}
+  .back {{ display: inline-block; margin: 12px auto 0; text-align: center;
+    background: #17324d; border: 1px solid #2e5a80; color: #9fd3ff;
+    text-decoration: none; padding: 8px 16px; border-radius: 10px; font-size: 0.95em; }}
+  .card {{ background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 18px; margin: 18px 0; }}
+  .card h2 {{ color: #fff; font-size: 1.12em; margin-bottom: 6px; }}
+  .card h2 small {{ color: var(--text-dim); font-size: 0.7em; font-weight: 400; }}
+  .card > p {{ color: var(--text-dim); font-size: 0.92em; }}
+  .card h3 {{ color: var(--accent2); font-size: 1em; margin: 16px 0 8px; }}
+  .card p, .card li, .card td {{ font-size: 0.92em; }}
+  table {{ width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 0.88em; }}
+  th {{ background: #232f3d; color: var(--text-dim); text-align: left; padding: 6px 10px;
+    border: 1px solid var(--border); }}
+  td {{ padding: 6px 10px; border: 1px solid var(--border); vertical-align: top; }}
+  ul, ol {{ margin: 6px 0 12px 24px; }}
+  li {{ margin: 4px 0; }}
+  a {{ color: var(--accent); text-decoration: none; }}
+  a:hover {{ text-decoration: underline; }}
+  code {{ color: #9fd3ff; }}
+  .linklist {{ list-style: none; margin: 8px 0 12px; padding: 0; }}
+  .linklist li {{ margin: 10px 0; padding: 12px 14px; background: #17232f;
+    border: 1px solid var(--border); border-radius: 10px; }}
+  .linklist .t {{ font-weight: 600; color: #fff; }}
+  .linklist .d {{ color: var(--text-dim); font-size: 0.9em; }}
+  .linklist .go {{ color: var(--accent2); font-size: 0.9em; white-space: nowrap; }}
+  .pending {{ color: var(--text-dim); }}
+  .note {{ background: #1b232c; border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 18px; margin: 20px 0; }}
+  .note h3 {{ color: var(--accent2); font-size: 1em; margin-bottom: 6px; }}
+  .note ul {{ margin: 6px 0 0 20px; font-size: 0.9em; color: #b9c4cf; }}
+  footer {{ text-align: center; color: var(--text-dim); font-size: 0.8em; margin-top: 40px; }}
+  @media (max-width: 600px) {{
+    body {{ padding: 12px 8px 60px; }}
+    header h1 {{ font-size: 1.2em; }}
+    table {{ font-size: 0.82em; }}
+  }}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>conf-01 安裝 / Setup Wizard</h1>
+    <div class="sub">SAP Business One 10.0 ｜ CONFIGURATION（參數・功能・操作介面）</div>
+  </header>
+  <a class="back" href="configuration.html">← 回 CONFIGURATION</a>
+  
+  <div class="card">
+    <h2>conf-01 安裝 / Setup Wizard <small>｜ CONFIGURATION</small></h2>
+    <p>B1 系統安裝/升級（乾淨環境或既有環境）、組件（Service Layer / Web Client / EDS）與 HA 部署的 Setup/Components Wizard。</p>
+  </div><div class='card'><h3>⚙️ 參數與設定</h3><table><tr><th style='width:20%'>參數/項目</th><th style='width:28%'>說明</th><th style='width:18%'>範例</th><th style='width:34%'>注意</th></tr><tr><td>安裝模式</td><td>Installation（乾淨環境）/ Upgrade（既有環境）</td><td>依情境</td><td>升級前備份/檢查相容性</td></tr><tr><td>組件</td><td>B1 Client、Service Layer、Web Client、Electronic Document Service (EDS)</td><td>依需求</td><td>HA/多終端需規劃</td></tr><tr><td>資料庫</td><td>SQL Server（版本/实例/認證）</td><td>依環境</td><td>權限/連線/備份</td></tr><tr><td>授權/License</td><td>授權檔/啟動</td><td>依授權</td><td>未啟動可能受限</td></tr><tr><td>HA / FP</td><td>高可用性、Fix Pack 版本</td><td>依需求</td><td>FP 2208+ 需時間同步</td></tr><tr><td>Site User / 系統</td><td>Site User ID、系統設定</td><td>依環境</td><td>驗證/權限</td></tr></table></div><div class='card'><h3>🔧 功能</h3><table><tr><th style='width:28%'>功能</th><th style='width:72%'>具體說明</th></tr><tr><td>Setup Wizard</td><td>乾淨環境安裝/升級（含組件設定）</td></tr><tr><td>Components Wizard</td><td>單獨安裝/更新組件（Service Layer/Web Client/EDS）</td></tr><tr><td>HA 部署</td><td>高可用性架構（多伺服器/同步）</td></tr><tr><td>完成設定</td><td>安裝後驗證/組件狀態/授權</td></tr></table></div><div class='card'><h3>🖥️ 操作介面</h3><table><tr><th style='width:22%'>項目</th><th style='width:78%'>說明</th></tr><tr><td>畫面/路徑</td><td>安裝程式（Setup Wizard / Components Wizard）→ 選模式 → 組件/資料庫 → 設定 → 完成；依版本/介面可能不同。</td></tr><tr><td>主要欄位/步驟</td><td>安裝模式、組件、資料庫/SQL、授權、路徑、檔案/組件設定。</td></tr><tr><td>常用按鈕/動作</td><td>下一步（Next）、瀏覽/選擇、安裝/安裝完成（Install/Finish）、返回/取消。</td></tr><tr><td>操作介面提示</td><td>安裝/升級前備份；確認日期時間同步（HA/驗證）；完成後驗證組件與連線。</td></tr></table></div><div class='card'><h3>🔄 操作步驟</h3><ul><li>備份/檢查環境 → 執行 Setup/Components Wizard → 選模式與組件 → 設定 DB/授權 → 安裝/升級 → 驗證</li></ul></div><div class='card'><h3>💡 注意事項</h3><ul><li>升級前備份與相容性檢查；HA 需時間同步；授權/組件依授權與需求。</li></ul></div><div class='card'><h3>📚 來源</h3><ul><li>SAP B1 Administrator's Guide (10.0) PDF</li><li>Installing Version 10.0 FP 2208 or Later（Help Portal）</li><li>SAP Help Portal（Setup/Installation 相關）</li></ul></div>
+  <footer>更新：2026-12-19 ｜ 由 SAP_WORKER 生成 ｜ 依 SAP B1 10.0 功能整理（版本/設定可能不同）</footer>
+</div>
+</body>
+</html>

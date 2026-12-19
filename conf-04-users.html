@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>conf-04 使用者 / 使用者群組 / 密碼政策</title>
+<style>
+  :root {{
+    --bg: #0f1419; --card: #1a2129; --border: #2d3a47; --text: #d8dee6;
+    --text-dim: #8b98a5; --accent: #4da3ff; --accent2: #ffb454;
+  }}
+  * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+  body {{ background: var(--bg); color: var(--text);
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    line-height: 1.75; padding: 20px 14px 80px; }}
+  .container {{ max-width: 920px; margin: 0 auto; }}
+  header {{ text-align: center; padding: 22px 0 6px; }}
+  header h1 {{ font-size: 1.4em; color: #fff; }}
+  header .sub {{ color: var(--text-dim); margin-top: 6px; font-size: 0.92em; }}
+  .back {{ display: inline-block; margin: 12px auto 0; text-align: center;
+    background: #17324d; border: 1px solid #2e5a80; color: #9fd3ff;
+    text-decoration: none; padding: 8px 16px; border-radius: 10px; font-size: 0.95em; }}
+  .card {{ background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 18px; margin: 18px 0; }}
+  .card h2 {{ color: #fff; font-size: 1.12em; margin-bottom: 6px; }}
+  .card h2 small {{ color: var(--text-dim); font-size: 0.7em; font-weight: 400; }}
+  .card > p {{ color: var(--text-dim); font-size: 0.92em; }}
+  .card h3 {{ color: var(--accent2); font-size: 1em; margin: 16px 0 8px; }}
+  .card p, .card li, .card td {{ font-size: 0.92em; }}
+  table {{ width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 0.88em; }}
+  th {{ background: #232f3d; color: var(--text-dim); text-align: left; padding: 6px 10px;
+    border: 1px solid var(--border); }}
+  td {{ padding: 6px 10px; border: 1px solid var(--border); vertical-align: top; }}
+  ul, ol {{ margin: 6px 0 12px 24px; }}
+  li {{ margin: 4px 0; }}
+  a {{ color: var(--accent); text-decoration: none; }}
+  a:hover {{ text-decoration: underline; }}
+  code {{ color: #9fd3ff; }}
+  .linklist {{ list-style: none; margin: 8px 0 12px; padding: 0; }}
+  .linklist li {{ margin: 10px 0; padding: 12px 14px; background: #17232f;
+    border: 1px solid var(--border); border-radius: 10px; }}
+  .linklist .t {{ font-weight: 600; color: #fff; }}
+  .linklist .d {{ color: var(--text-dim); font-size: 0.9em; }}
+  .linklist .go {{ color: var(--accent2); font-size: 0.9em; white-space: nowrap; }}
+  .pending {{ color: var(--text-dim); }}
+  .note {{ background: #1b232c; border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 18px; margin: 20px 0; }}
+  .note h3 {{ color: var(--accent2); font-size: 1em; margin-bottom: 6px; }}
+  .note ul {{ margin: 6px 0 0 20px; font-size: 0.9em; color: #b9c4cf; }}
+  footer {{ text-align: center; color: var(--text-dim); font-size: 0.8em; margin-top: 40px; }}
+  @media (max-width: 600px) {{
+    body {{ padding: 12px 8px 60px; }}
+    header h1 {{ font-size: 1.2em; }}
+    table {{ font-size: 0.82em; }}
+  }}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>conf-04 使用者 / 使用者群組 / 密碼政策</h1>
+    <div class="sub">SAP Business One 10.0 ｜ CONFIGURATION（參數・功能・操作介面）</div>
+  </header>
+  <a class="back" href="configuration.html">← 回 CONFIGURATION</a>
+  
+  <div class="card">
+    <h2>conf-04 使用者 / 使用者群組 / 密碼政策 <small>｜ CONFIGURATION</small></h2>
+    <p>管理使用者帳戶、使用者群組、super user、密碼政策與使用者設定（含與授權的配合）。</p>
+  </div><div class='card'><h3>⚙️ 參數與設定</h3><table><tr><th style='width:20%'>參數/項目</th><th style='width:28%'>說明</th><th style='width:18%'>範例</th><th style='width:34%'>注意</th></tr><tr><td>使用者 (User)</td><td>User ID/姓名/密碼/角色/群組/啟用狀態</td><td>依人員</td><td>權限/稽核</td></tr><tr><td>使用者群組 (User Group)</td><td>群組/授權範圍（依設計）</td><td>依角色</td><td>批量授權</td></tr><tr><td>密碼政策</td><td>長度/複雜度/到期/鎖定（依設定）</td><td>依公司</td><td>安全性</td></tr><tr><td>Super User</td><td>超級使用者（管理/稽核）</td><td>依公司</td><td>權限/稽密</td></tr><tr><td>偏好/預設</td><td>開始畫面/語言/時區/偏好（依版本）</td><td>依使用者</td><td>體驗</td></tr></table></div><div class='card'><h3>🔧 功能</h3><table><tr><th style='width:28%'>功能</th><th style='width:72%'>具體說明</th></tr><tr><td>建立/修改/停用使用者</td><td>使用者帳戶管理</td></tr><tr><td>使用者群組</td><td>群組管理/批量授權（配合授權頁）</td></tr><tr><td>密碼政策</td><td>密碼長度/複雜度/到期/鎖定（依設定）</td></tr><tr><td>Super User/稽核</td><td>超級使用者與稽核考量</td></tr></table></div><div class='card'><h3>🖥️ 操作介面</h3><table><tr><th style='width:22%'>項目</th><th style='width:78%'>說明</th></tr><tr><td>畫面/路徑</td><td>Administration（管理）&gt; Utilities（或 Users/User Groups；入口依版本/區域）&gt; 使用者/使用者群組；密碼政策依版本/區域。</td></tr><tr><td>主要欄位</td><td>User ID、姓名、密碼/政策、群組/角色、啟用/停用、偏好（依版本）。</td></tr><tr><td>常用按鈕/動作</td><td>新增/修改/刪除/啟用/停用、查看/複製（依版本）、儲存。</td></tr><tr><td>操作介面提示</td><td>建立後立即設定授權（授權頁）；密碼政策/稽核保留；測試登入/權限。</td></tr></table></div><div class='card'><h3>🔄 操作步驟</h3><ul><li>建立/修改使用者 → 指派群組/角色 → 設定密碼政策（如需）→ 設定授權（授權頁）→ 測試登入/權限</li></ul></div><div class='card'><h3>💡 注意事項</h3><ul><li>授權是另一頁（conf-05）；超級使用者/密碼政策需權限與稽核；停用而非刪除（保留資料/稽核）。</li></ul></div><div class='card'><h3>📚 來源</h3><ul><li>SAP Learning（Managing Users and User Groups / Defining General Authorizations）</li><li>Seidor / Innormax 部落格（使用者/權限實務）</li><li>SAP Help Portal（Authorizations 相關）</li></ul></div>
+  <footer>更新：2026-12-19 ｜ 由 SAP_WORKER 生成 ｜ 依 SAP B1 10.0 功能整理（版本/設定可能不同）</footer>
+</div>
+</body>
+</html>

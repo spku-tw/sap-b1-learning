@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>conf-02 Express Configuration Wizard（公司建立）</title>
+<style>
+  :root {{
+    --bg: #0f1419; --card: #1a2129; --border: #2d3a47; --text: #d8dee6;
+    --text-dim: #8b98a5; --accent: #4da3ff; --accent2: #ffb454;
+  }}
+  * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+  body {{ background: var(--bg); color: var(--text);
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    line-height: 1.75; padding: 20px 14px 80px; }}
+  .container {{ max-width: 920px; margin: 0 auto; }}
+  header {{ text-align: center; padding: 22px 0 6px; }}
+  header h1 {{ font-size: 1.4em; color: #fff; }}
+  header .sub {{ color: var(--text-dim); margin-top: 6px; font-size: 0.92em; }}
+  .back {{ display: inline-block; margin: 12px auto 0; text-align: center;
+    background: #17324d; border: 1px solid #2e5a80; color: #9fd3ff;
+    text-decoration: none; padding: 8px 16px; border-radius: 10px; font-size: 0.95em; }}
+  .card {{ background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 18px; margin: 18px 0; }}
+  .card h2 {{ color: #fff; font-size: 1.12em; margin-bottom: 6px; }}
+  .card h2 small {{ color: var(--text-dim); font-size: 0.7em; font-weight: 400; }}
+  .card > p {{ color: var(--text-dim); font-size: 0.92em; }}
+  .card h3 {{ color: var(--accent2); font-size: 1em; margin: 16px 0 8px; }}
+  .card p, .card li, .card td {{ font-size: 0.92em; }}
+  table {{ width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 0.88em; }}
+  th {{ background: #232f3d; color: var(--text-dim); text-align: left; padding: 6px 10px;
+    border: 1px solid var(--border); }}
+  td {{ padding: 6px 10px; border: 1px solid var(--border); vertical-align: top; }}
+  ul, ol {{ margin: 6px 0 12px 24px; }}
+  li {{ margin: 4px 0; }}
+  a {{ color: var(--accent); text-decoration: none; }}
+  a:hover {{ text-decoration: underline; }}
+  code {{ color: #9fd3ff; }}
+  .linklist {{ list-style: none; margin: 8px 0 12px; padding: 0; }}
+  .linklist li {{ margin: 10px 0; padding: 12px 14px; background: #17232f;
+    border: 1px solid var(--border); border-radius: 10px; }}
+  .linklist .t {{ font-weight: 600; color: #fff; }}
+  .linklist .d {{ color: var(--text-dim); font-size: 0.9em; }}
+  .linklist .go {{ color: var(--accent2); font-size: 0.9em; white-space: nowrap; }}
+  .pending {{ color: var(--text-dim); }}
+  .note {{ background: #1b232c; border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 18px; margin: 20px 0; }}
+  .note h3 {{ color: var(--accent2); font-size: 1em; margin-bottom: 6px; }}
+  .note ul {{ margin: 6px 0 0 20px; font-size: 0.9em; color: #b9c4cf; }}
+  footer {{ text-align: center; color: var(--text-dim); font-size: 0.8em; margin-top: 40px; }}
+  @media (max-width: 600px) {{
+    body {{ padding: 12px 8px 60px; }}
+    header h1 {{ font-size: 1.2em; }}
+    table {{ font-size: 0.82em; }}
+  }}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>conf-02 Express Configuration Wizard（公司建立）</h1>
+    <div class="sub">SAP Business One 10.0 ｜ CONFIGURATION（參數・功能・操作介面）</div>
+  </header>
+  <a class="back" href="configuration.html">← 回 CONFIGURATION</a>
+  
+  <div class="card">
+    <h2>conf-02 Express Configuration Wizard（公司建立） <small>｜ CONFIGURATION</small></h2>
+    <p>用 Express Configuration Wizard 建立新公司/資料庫並設定關鍵參數（會計、庫存、業務夥伴、銷售、採購等）。</p>
+  </div><div class='card'><h3>⚙️ 參數與設定</h3><table><tr><th style='width:20%'>參數/項目</th><th style='width:28%'>說明</th><th style='width:18%'>範例</th><th style='width:34%'>注意</th></tr><tr><td>公司資訊</td><td>公司名/編號/貨幣/語言/時區/會計年度</td><td>依公司</td><td>可影響報表/結帳</td></tr><tr><td>區域/本地化</td><td>國家/地區/稅務/幣別</td><td>依區域</td><td>稅務/匯報/語言</td></tr><tr><td>會計設定</td><td>會計期間/帳戶/結帳/幣別</td><td>依政策</td><td>初始/不可逆設定</td></tr><tr><td>庫存設定</td><td>倉庫/貨位/計價/追溯（依向導）</td><td>依需求</td><td>影響估值/盤點</td></tr><tr><td>業務夥伴/銷售/採購</td><td>客戶/供應商/定價/交期/採購參數</td><td>依業務</td><td>初始預設</td></tr><tr><td>Site User / 專案計畫</td><td>Site User ID/密碼；Implementation Center 計畫</td><td>依環境</td><td>權限/稽核</td></tr></table></div><div class='card'><h3>🔧 功能</h3><table><tr><th style='width:28%'>功能</th><th style='width:72%'>具體說明</th></tr><tr><td>建立公司/資料庫</td><td>用向導建立新公司（New Using Wizard）</td></tr><tr><td>關鍵設定</td><td>會計/庫存/業務夥伴/銷售/採購等初始設定</td></tr><tr><td>不可逆設定確認</td><td>確認 key and irreversible settings</td></tr><tr><td>專案計畫/工時</td><td>Implementation Center 計畫/初始設定/記錄工時（TB1200 情境）</td></tr></table></div><div class='card'><h3>🖥️ 操作介面</h3><table><tr><th style='width:22%'>項目</th><th style='width:78%'>說明</th></tr><tr><td>畫面/路徑</td><td>登入 → Change Company → Choose/Create Company → New → New Using Wizard → Site User → Express Configuration Wizard → 逐頁設定 → 完成；亦可 Implementation Center &gt; Implementation Tasks &gt; Configure Company Settings（依版本）。</td></tr><tr><td>主要欄位</td><td>公司資訊、區域/貨幣/語言、會計/庫存/銷售/採購參數、Site User、計畫。</td></tr><tr><td>常用按鈕/動作</td><td>下一步（Next）、返回（Back）、儲存/完成（Finish）、取消（依向導）。</td></tr><tr><td>操作介面提示</td><td>向導多為「不可逆」關鍵設定：先備份/評估；完成後用測試資料驗證。</td></tr></table></div><div class='card'><h3>🔄 操作步驟</h3><ul><li>備份/準備 → 登入 → Change Company → New Using Wizard → 填公司/區域 → 逐頁設定（會計/庫存/銷售/採購）→ 確認關鍵設定 → 完成 → 驗證</li></ul></div><div class='card'><h3>💡 注意事項</h3><ul><li>關鍵/不可逆設定需謹慎；公司/資料庫建立影響後續所有資料；建議先測試/備份。</li></ul></div><div class='card'><h3>📚 來源</h3><ul><li>SAP Help Portal（Configuring Companies Using Express Configuration / Express Configuration）</li><li>SAP Learning（Configuring a New Company with the Configuration Wizard / Running the Implementation Project and Company Setup Scenario）</li><li>SAP Community（How to Create a new company database / Express Configuration）</li></ul></div>
+  <footer>更新：2026-12-19 ｜ 由 SAP_WORKER 生成 ｜ 依 SAP B1 10.0 功能整理（版本/設定可能不同）</footer>
+</div>
+</body>
+</html>
